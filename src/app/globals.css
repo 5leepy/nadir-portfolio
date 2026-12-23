@@ -108,15 +108,24 @@ html[data-context-mode="on"] ::selection {
 /* Subtle tech anchor pulse class when language shifts */
 [data-tech-anchor="true"] {
   font-family: var(--font-mono);
-  font-size: 0.9em;
+  font-size: 0.86em;
   letter-spacing: -0.015em;
-  padding: 0.05em 0.3em;
+  padding: 0.06em 0.28em;
   border-radius: 4px;
   background-color: rgba(194, 89, 43, 0.07);
   border-bottom: 1.5px solid rgba(194, 89, 43, 0.32);
   color: #161614;
   white-space: nowrap;
   transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
+}
+
+h1 [data-tech-anchor="true"] {
+  font-size: 0.6em;
+  line-height: 1.1;
+  vertical-align: 0.12em;
+  padding: 0.12em 0.36em;
+  margin-inline: 0.04em;
+  border-radius: 6px;
 }
 
 html[data-context-mode="on"] [data-tech-anchor="true"] {

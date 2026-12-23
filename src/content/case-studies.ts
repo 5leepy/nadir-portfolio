@@ -146,8 +146,8 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       ],
       en: [
         "Runs reliably 24/7 as the backbone for personal automation and a real-world sandbox for ops, networking, and ",
-        { anchor: "AI workflow" },
-        "s.",
+        { anchor: "AI workflows" },
+        ".",
       ],
     },
     contextNote: {
@@ -542,8 +542,8 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
         ],
         en: [
           "Private client details are generalized. The engineering highlight is automated boundary enforcement preventing ",
-          { anchor: "AI agent" },
-          "s from drifting out of scope.",
+          { anchor: "AI agents" },
+          " from drifting out of scope.",
         ],
       },
     },

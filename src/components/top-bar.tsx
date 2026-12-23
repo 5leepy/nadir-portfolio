@@ -49,10 +49,10 @@ export function TopBar({ locale, onOpenPalette }: TopBarProps) {
         contextEnabled ? "bg-[#f6f8fb]/90" : "bg-paper/88"
       }`}
     >
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-2 px-4 sm:px-6">
+      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-1.5 px-3 sm:gap-2 sm:px-6">
         <Link
           href={locale === "en" ? "/en" : "/"}
-          className="flex shrink-0 items-center gap-2.5 rounded-full pr-1 transition-opacity hover:opacity-80"
+          className="flex shrink-0 items-center gap-2 rounded-full pr-1 transition-opacity hover:opacity-80 sm:gap-2.5"
         >
           <span className="relative h-7 w-7 overflow-hidden rounded-full border border-hairline bg-paper-elevated">
             <Image
@@ -63,20 +63,21 @@ export function TopBar({ locale, onOpenPalette }: TopBarProps) {
               className="object-cover object-top"
             />
           </span>
-          <span className="font-sans text-[14px] font-semibold tracking-tight text-ink">
-            {SITE_CONFIG.authorName}
+          <span className="font-sans text-[13.5px] font-semibold tracking-tight text-ink sm:text-[14px]">
+            <span className="hidden min-[430px]:inline">{SITE_CONFIG.authorName}</span>
+            <span className="min-[430px]:hidden">Nadir</span>
           </span>
         </Link>
 
         <nav
           aria-label="Primary controls"
-          className="flex items-center gap-2 sm:gap-3"
+          className="flex shrink-0 items-center gap-1.5 sm:gap-3"
         >
           {/* ID <-> EN Segmented Switch */}
           <div
             role="group"
             aria-label="Language"
-            className="flex items-center rounded-full border border-hairline bg-paper-elevated/80 p-0.5 font-mono text-[11px]"
+            className="flex items-center rounded-full border border-hairline bg-paper-elevated/80 p-0.5 font-mono text-[10.5px] sm:text-[11px]"
           >
             {(["id", "en"] as const).map((code) => {
               const active = locale === code;
@@ -86,7 +87,7 @@ export function TopBar({ locale, onOpenPalette }: TopBarProps) {
                   type="button"
                   onClick={() => switchLocale(code)}
                   aria-pressed={active}
-                  className={`relative rounded-full px-2.5 py-1 uppercase tracking-wide transition-colors ${
+                  className={`relative rounded-full px-2 py-1 uppercase tracking-wide transition-colors sm:px-2.5 ${
                     active ? "text-ink" : "text-ink-muted hover:text-ink"
                   }`}
                 >
@@ -108,9 +109,9 @@ export function TopBar({ locale, onOpenPalette }: TopBarProps) {
           </div>
 
           {/* Context Mode Switch */}
-          <label className="flex cursor-pointer items-center gap-2 rounded-full border border-hairline bg-white/70 px-2.5 py-1 transition-colors hover:border-ink/25">
+          <label className="flex cursor-pointer items-center gap-1.5 rounded-full border border-hairline bg-white/70 px-2 py-1 transition-colors hover:border-ink/25 sm:gap-2 sm:px-2.5">
             <span
-              className={`font-mono text-[11px] tracking-tight transition-colors ${
+              className={`font-mono text-[10.5px] tracking-tight transition-colors sm:text-[11px] ${
                 contextEnabled ? "font-medium text-blueprint" : "text-ink-muted"
               }`}
             >
@@ -144,7 +145,7 @@ export function TopBar({ locale, onOpenPalette }: TopBarProps) {
             type="button"
             onClick={onOpenPalette}
             aria-label={SITE_COPY.nav.paletteHint[locale]}
-            className="flex h-8 items-center gap-1.5 rounded-full border border-hairline bg-white/70 px-2.5 text-ink-muted transition-colors hover:border-ink/25 hover:text-ink"
+            className="flex h-8 w-8 items-center justify-center gap-1.5 rounded-full border border-hairline bg-white/70 text-ink-muted transition-colors hover:border-ink/25 hover:text-ink sm:w-auto sm:px-2.5"
           >
             <Search className="h-3.5 w-3.5" strokeWidth={1.6} />
             <kbd className="hidden font-mono text-[10px] tracking-wider sm:inline">

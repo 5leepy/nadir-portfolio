@@ -72,8 +72,8 @@ export const SITE_COPY: SiteCopy = {
         "Building systems that actually get used—from field friction and a 24/7 ",
         { anchor: "homelab" },
         " to pragmatic ",
-        { anchor: "AI workflow" },
-        "s.",
+        { anchor: "AI workflows" },
+        ".",
       ],
     },
     subcopy: {
@@ -190,8 +190,8 @@ export const SITE_COPY: SiteCopy = {
       ],
       en: [
         "I rarely wait to master all the theory before starting. Most of my projects begin with a real operational snag—inspect the ",
-        { anchor: "constraint" },
-        "s first, test hands-on, and keep refining until it survives real use.",
+        { anchor: "constraints" },
+        " first, test hands-on, and keep refining until it survives real use.",
       ],
     },
     steps: [
@@ -354,8 +354,8 @@ export const SITE_COPY: SiteCopy = {
           ],
           en: [
             "Bind ",
-            { anchor: "AI agent" },
-            "s with clear rules—never run on autopilot.",
+            { anchor: "AI agents" },
+            " with clear rules—never run on autopilot.",
           ],
         },
         description: {
@@ -549,8 +549,8 @@ export const SITE_COPY: SiteCopy = {
       ],
       en: [
         "No tutorial clones. Click any system to open the full case study—covering real ",
-        { anchor: "constraint" },
-        "s, system flow, and ",
+        { anchor: "constraints" },
+        ", system flow, and ",
         { anchor: "AI workflow" },
         " trade-offs.",
       ],
