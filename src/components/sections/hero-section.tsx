@@ -14,9 +14,9 @@ interface HeroSectionProps {
 
 export function HeroSection({ locale }: HeroSectionProps) {
   return (
-    <section className="mx-auto max-w-5xl px-4 pt-12 pb-16 sm:px-6 sm:pt-20 sm:pb-24">
-      <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_270px] md:gap-12 lg:grid-cols-[minmax(0,1fr)_310px] lg:gap-16">
-        <div className="min-w-0">
+    <section className="px-4 pt-12 pb-16 sm:px-8 sm:pt-16 sm:pb-20 lg:px-12 lg:pt-20 lg:pb-20">
+      <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_240px] lg:block">
+        <div className="min-w-0 max-w-2xl">
           <p className="mb-5 font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
             {SITE_COPY.hero.eyebrow[locale]}
           </p>
@@ -24,7 +24,7 @@ export function HeroSection({ locale }: HeroSectionProps) {
           <h1
             id="hero-heading"
             tabIndex={-1}
-            className="font-serif text-[clamp(2.4rem,5vw,3.85rem)] leading-[1.07] font-normal tracking-[-0.02em] text-ink outline-none"
+            className="font-display text-[clamp(2.25rem,4.6vw,3.5rem)] leading-[1.07] font-semibold tracking-[-0.03em] text-ink outline-none"
           >
             <AnchoredText
               locale={locale}
@@ -32,14 +32,14 @@ export function HeroSection({ locale }: HeroSectionProps) {
             />
           </h1>
 
-          <p className="mt-6 max-w-xl text-[15.5px] leading-[1.7] text-ink-muted sm:text-[16.5px]">
+          <p className="mt-6 max-w-xl text-[15.5px] leading-[1.72] text-ink-muted sm:text-[16.5px]">
             <AnchoredText
               locale={locale}
               segments={SITE_COPY.hero.subcopy[locale]}
             />
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center gap-2.5">
             <a
               href="#work"
               className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[13.5px] font-medium text-paper transition-colors hover:bg-terracotta"
@@ -52,7 +52,7 @@ export function HeroSection({ locale }: HeroSectionProps) {
               href={SITE_CONFIG.agencyUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded-full border border-hairline bg-white/70 px-4 py-2.5 font-mono text-[12px] text-ink transition-colors hover:border-ink/30"
+              className="inline-flex items-center gap-1 rounded-full border border-hairline bg-white/75 px-3.5 py-2 font-mono text-[11.5px] text-ink transition-colors hover:border-ink/30"
             >
               <span>{SITE_COPY.hero.secondaryLinks.agency[locale]}</span>
               <ArrowUpRight className="h-3.5 w-3.5 text-ink-muted" strokeWidth={1.5} />
@@ -62,9 +62,19 @@ export function HeroSection({ locale }: HeroSectionProps) {
               href={SITE_CONFIG.logbookUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded-full border border-hairline bg-white/70 px-4 py-2.5 font-mono text-[12px] text-ink transition-colors hover:border-ink/30"
+              className="inline-flex items-center gap-1 rounded-full border border-hairline bg-white/75 px-3.5 py-2 font-mono text-[11.5px] text-ink transition-colors hover:border-ink/30"
             >
               <span>{SITE_COPY.hero.secondaryLinks.logbook[locale]}</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-ink-muted" strokeWidth={1.5} />
+            </a>
+
+            <a
+              href={SITE_CONFIG.linksUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded-full border border-hairline bg-white/75 px-3.5 py-2 font-mono text-[11.5px] text-ink transition-colors hover:border-terracotta/50 hover:text-terracotta"
+            >
+              <span>{SITE_COPY.hero.secondaryLinks.linksHub[locale]}</span>
               <ArrowUpRight className="h-3.5 w-3.5 text-ink-muted" strokeWidth={1.5} />
             </a>
           </div>
@@ -77,8 +87,8 @@ export function HeroSection({ locale }: HeroSectionProps) {
           </p>
         </div>
 
-        {/* Unaltered Editorial Portrait */}
-        <figure className="mx-auto w-full max-w-[260px] md:mx-0 md:max-w-none">
+        {/* Mobile / Tablet Editorial Portrait (hidden on lg+ where sticky DossierRail shows it) */}
+        <figure className="mx-auto w-full max-w-[240px] md:mx-0 md:max-w-none lg:hidden">
           <div className="rounded-xl border border-hairline bg-white/80 p-2 shadow-[0_14px_36px_rgba(22,22,20,0.06)]">
             <div className="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-paper-elevated">
               <Image
@@ -86,7 +96,7 @@ export function HeroSection({ locale }: HeroSectionProps) {
                 alt={SITE_COPY.hero.portraitAlt[locale]}
                 fill
                 priority
-                sizes="(max-width: 767px) 260px, 310px"
+                sizes="(max-width: 767px) 240px, 240px"
                 className="object-cover object-top"
               />
             </div>
@@ -99,7 +109,7 @@ export function HeroSection({ locale }: HeroSectionProps) {
 
       <ContextNote
         label={SITE_COPY.hero.contextNote.label[locale]}
-        className="mt-4"
+        className="mt-5 max-w-2xl"
       >
         <AnchoredText
           locale={locale}

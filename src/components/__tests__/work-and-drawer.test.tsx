@@ -7,7 +7,7 @@ import { CaseStudyDrawer } from "@/components/case-study-drawer";
 import { getCaseStudyBySlug } from "@/content/case-studies";
 
 describe("WorkSection & CaseStudyDrawer", () => {
-  it("lists all 6 curated systems and selects a project on click", async () => {
+  it("lists all 6 curated systems, reveals inline Human vs AI notes in Context Mode, and selects a project on click", async () => {
     const user = userEvent.setup();
     const onSelect = vi.fn();
     render(
@@ -15,6 +15,11 @@ describe("WorkSection & CaseStudyDrawer", () => {
         <WorkSection locale="id" onSelectProject={onSelect} />
       </ContextModeProvider>
     );
+
+    expect(screen.queryByText(/Human Decision/i)).not.toBeInTheDocument();
+    await user.click(document.body);
+    await user.keyboard("c");
+    expect(screen.getAllByText(/Human Decision/i)).toHaveLength(6);
 
     await user.click(screen.getByRole("button", { name: /Thinkbox/i }));
     expect(onSelect).toHaveBeenCalledWith("thinkbox");

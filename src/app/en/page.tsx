@@ -50,6 +50,8 @@ const personJsonLd = {
   },
   sameAs: [
     SITE_CONFIG.githubUrl,
+    SITE_CONFIG.linkedinUrl,
+    SITE_CONFIG.linksUrl,
     SITE_CONFIG.logbookUrl,
     SITE_CONFIG.agencyUrl,
   ],

@@ -39,7 +39,7 @@ export function CaseStudyDrawer({
                     <span>·</span>
                     <span>{study.category[locale]}</span>
                   </div>
-                  <Dialog.Title className="mt-1.5 font-serif text-[clamp(1.65rem,3vw,2.1rem)] leading-[1.12] font-normal text-ink">
+                  <Dialog.Title className="mt-1.5 font-display text-[clamp(1.45rem,2.6vw,1.85rem)] leading-[1.16] font-semibold tracking-[-0.025em] text-ink">
                     {study.title[locale]}
                   </Dialog.Title>
                 </div>
@@ -142,6 +142,30 @@ export function CaseStudyDrawer({
                         </li>
                       ))}
                     </ol>
+                  </section>
+
+                  <section className="border-t border-hairline pt-5">
+                    <h3 className="font-mono text-[10.5px] tracking-[0.14em] text-blueprint uppercase">
+                      {SITE_COPY.work.drawer.humanVsAi[locale]}
+                    </h3>
+                    <div className="mt-2.5 grid gap-3 rounded-xl border border-blueprint-border bg-blueprint-surface/80 p-4 sm:grid-cols-2">
+                      <div>
+                        <p className="font-mono text-[10px] font-medium tracking-[0.12em] text-terracotta uppercase">
+                          {SITE_COPY.work.humanLabel[locale]}
+                        </p>
+                        <p className="mt-1 text-[13px] leading-relaxed text-[#223B55]">
+                          {study.humanVsAi.human[locale]}
+                        </p>
+                      </div>
+                      <div className="border-t border-blueprint-border/80 pt-3 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-3.5">
+                        <p className="font-mono text-[10px] font-medium tracking-[0.12em] text-blueprint uppercase">
+                          {SITE_COPY.work.aiRoleLabel[locale]}
+                        </p>
+                        <p className="mt-1 text-[13px] leading-relaxed text-[#223B55]">
+                          {study.humanVsAi.ai[locale]}
+                        </p>
+                      </div>
+                    </div>
                   </section>
 
                   <section className="border-t border-hairline pt-5">
