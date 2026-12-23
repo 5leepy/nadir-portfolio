@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import type { Locale } from "@/content/types";
 import { SITE_COPY } from "@/content/copy";
 import { SITE_CONFIG } from "@/lib/site-config";
+import { trackEvent } from "@/lib/analytics";
 import { AnchoredText } from "@/components/anchored-text";
 import { EditorialReveal } from "@/components/editorial-reveal";
 
@@ -20,6 +21,7 @@ export function EcosystemSection({ locale }: EcosystemSectionProps) {
   async function handleCopyEmail() {
     try {
       await navigator.clipboard?.writeText(SITE_CONFIG.email);
+      trackEvent("copy_email", { locale, location: "ecosystem" });
       setCopied(true);
       toast.success(SITE_COPY.ecosystem.contact.copiedToast[locale]);
       window.setTimeout(() => setCopied(false), 1800);
@@ -61,6 +63,7 @@ export function EcosystemSection({ locale }: EcosystemSectionProps) {
               href={SITE_CONFIG.agencyUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent("outbound_click", { target: "agency", locale, location: "ecosystem" })}
               className="mt-6 inline-flex w-fit items-center gap-1 font-mono text-[12px] text-ink underline decoration-hairline underline-offset-4 transition-colors hover:text-terracotta hover:decoration-terracotta"
             >
               <span>{SITE_COPY.ecosystem.agency.cta[locale]}</span>
@@ -85,6 +88,7 @@ export function EcosystemSection({ locale }: EcosystemSectionProps) {
               href={SITE_CONFIG.logbookUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent("outbound_click", { target: "logbook", locale, location: "ecosystem" })}
               className="mt-6 inline-flex w-fit items-center gap-1 font-mono text-[12px] text-ink underline decoration-hairline underline-offset-4 transition-colors hover:text-terracotta hover:decoration-terracotta"
             >
               <span>{SITE_COPY.ecosystem.logbook.cta[locale]}</span>
@@ -123,6 +127,7 @@ export function EcosystemSection({ locale }: EcosystemSectionProps) {
                 href={SITE_CONFIG.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent("outbound_click", { target: "github", locale, location: "ecosystem" })}
                 className="inline-flex w-fit items-center gap-1 font-mono text-[11.5px] text-ink-muted transition-colors hover:text-ink"
               >
                 <span>{SITE_COPY.ecosystem.contact.githubCta[locale]}</span>
@@ -132,6 +137,7 @@ export function EcosystemSection({ locale }: EcosystemSectionProps) {
                 href={SITE_CONFIG.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent("outbound_click", { target: "linkedin", locale, location: "ecosystem" })}
                 className="inline-flex w-fit items-center gap-1 font-mono text-[11.5px] text-ink-muted transition-colors hover:text-ink"
               >
                 <span>{SITE_COPY.ecosystem.contact.linkedinCta[locale]}</span>
@@ -141,6 +147,7 @@ export function EcosystemSection({ locale }: EcosystemSectionProps) {
                 href={SITE_CONFIG.linksUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent("outbound_click", { target: "links_hub", locale, location: "ecosystem" })}
                 className="inline-flex w-fit items-center gap-1 font-mono text-[11.5px] text-ink-muted transition-colors hover:text-terracotta"
               >
                 <span>{SITE_COPY.ecosystem.contact.linksHubCta[locale]}</span>

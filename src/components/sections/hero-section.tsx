@@ -5,6 +5,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import type { Locale } from "@/content/types";
 import { SITE_COPY } from "@/content/copy";
 import { SITE_CONFIG } from "@/lib/site-config";
+import { trackEvent } from "@/lib/analytics";
 import { AnchoredText } from "@/components/anchored-text";
 
 interface HeroSectionProps {
@@ -51,6 +52,7 @@ export function HeroSection({ locale }: HeroSectionProps) {
               href={SITE_CONFIG.agencyUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent("outbound_click", { target: "agency", locale, location: "hero" })}
               className="inline-flex items-center gap-1 rounded-full border border-hairline bg-white/75 px-3.5 py-2 font-mono text-[11.5px] text-ink transition-colors hover:border-ink/30"
             >
               <span>{SITE_COPY.hero.secondaryLinks.agency[locale]}</span>
@@ -61,6 +63,7 @@ export function HeroSection({ locale }: HeroSectionProps) {
               href={SITE_CONFIG.logbookUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent("outbound_click", { target: "logbook", locale, location: "hero" })}
               className="inline-flex items-center gap-1 rounded-full border border-hairline bg-white/75 px-3.5 py-2 font-mono text-[11.5px] text-ink transition-colors hover:border-ink/30"
             >
               <span>{SITE_COPY.hero.secondaryLinks.logbook[locale]}</span>
@@ -71,6 +74,7 @@ export function HeroSection({ locale }: HeroSectionProps) {
               href={SITE_CONFIG.linksUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent("outbound_click", { target: "links_hub", locale, location: "hero" })}
               className="inline-flex items-center gap-1 rounded-full border border-hairline bg-white/75 px-3.5 py-2 font-mono text-[11.5px] text-ink transition-colors hover:border-terracotta/50 hover:text-terracotta"
             >
               <span>{SITE_COPY.hero.secondaryLinks.linksHub[locale]}</span>

@@ -11,6 +11,7 @@ import { toast } from "sonner";
 import type { Locale } from "@/content/types";
 import { SITE_COPY } from "@/content/copy";
 import { SITE_CONFIG } from "@/lib/site-config";
+import { trackEvent } from "@/lib/analytics";
 import { useContextMode } from "@/components/providers/context-mode-provider";
 
 interface DossierRailProps {
@@ -57,6 +58,7 @@ export function DossierRail({ locale, onOpenPalette }: DossierRailProps) {
 
   function switchLocale(target: Locale) {
     if (target === locale) return;
+    trackEvent("switch_locale", { from_locale: locale, to_locale: target, location: "dossier_rail" });
     const base = target === "en" ? "/en" : "/";
     const query = searchParams.toString();
     const href = query ? `${base}?${query}` : base;
@@ -78,6 +80,7 @@ export function DossierRail({ locale, onOpenPalette }: DossierRailProps) {
   async function handleCopyEmail() {
     try {
       await navigator.clipboard?.writeText(SITE_CONFIG.email);
+      trackEvent("copy_email", { locale, location: "dossier_rail" });
       setCopied(true);
       toast.success(SITE_COPY.ecosystem.contact.copiedToast[locale]);
       window.setTimeout(() => setCopied(false), 1800);

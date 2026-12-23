@@ -4,7 +4,9 @@ import { SITE_CONFIG } from "@/lib/site-config";
 import { SITE_COPY } from "@/content/copy";
 
 export const metadata: Metadata = {
-  title: "Nadir Nahdi — IT Systems, Web & Automation Builder | Surabaya (EN)",
+  title: {
+    absolute: "Nadir Nahdi — IT Systems, Web & Automation Builder (EN)",
+  },
   description:
     "Personal portfolio of Nadir Nahdi (5leepy) in Surabaya, Indonesia — IT infrastructure, Ubiquiti/CCTV, web apps, and practical operational automation.",
   alternates: {
@@ -24,12 +26,21 @@ export const metadata: Metadata = {
     title: "Nadir Nahdi — IT Systems, Web & Automation Builder (Surabaya)",
     description:
       "Solving real operational problems—across IT infra, web apps, and practical automation.",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Nadir Nahdi — IT Systems, Web & Automation Builder (Surabaya)",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Nadir Nahdi — IT Systems, Web & Automation Builder (Surabaya)",
     description:
       "Solving real operational problems—across IT infra, web apps, and practical automation.",
+    images: ["/opengraph-image"],
   },
 };
 

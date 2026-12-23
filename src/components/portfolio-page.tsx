@@ -4,6 +4,7 @@ import { Suspense, useCallback, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { CaseStudySlug, Locale } from "@/content/types";
 import { getCaseStudyBySlug } from "@/content/case-studies";
+import { trackEvent } from "@/lib/analytics";
 import { TopBar } from "@/components/top-bar";
 import { DossierRail } from "@/components/dossier-rail";
 import { CommandPalette } from "@/components/command-palette";
@@ -32,6 +33,7 @@ function PortfolioShell({ locale }: PortfolioPageProps) {
 
   const handleSelectProject = useCallback(
     (slug: CaseStudySlug) => {
+      trackEvent("select_case_study", { project_slug: slug, locale });
       const next = new URLSearchParams(searchParams.toString());
       next.set("project", slug);
       const base = locale === "en" ? "/en" : "/";

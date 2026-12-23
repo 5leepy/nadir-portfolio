@@ -9,6 +9,7 @@ import { Search } from "lucide-react";
 import type { Locale } from "@/content/types";
 import { SITE_COPY } from "@/content/copy";
 import { SITE_CONFIG } from "@/lib/site-config";
+import { trackEvent } from "@/lib/analytics";
 import { useContextMode } from "@/components/providers/context-mode-provider";
 
 interface TopBarProps {
@@ -25,6 +26,7 @@ export function TopBar({ locale, onOpenPalette }: TopBarProps) {
 
   function switchLocale(target: Locale) {
     if (target === locale) return;
+    trackEvent("switch_locale", { from_locale: locale, to_locale: target, location: "top_bar" });
     const base = target === "en" ? "/en" : "/";
     const query = searchParams.toString();
     const href = query ? `${base}?${query}` : base;
@@ -124,7 +126,11 @@ export function TopBar({ locale, onOpenPalette }: TopBarProps) {
             </span>
             <Switch.Root
               checked={contextEnabled}
-              onCheckedChange={(checked) => setContextEnabled(Boolean(checked))}
+              onCheckedChange={(checked) => {
+                const next = Boolean(checked);
+                trackEvent("toggle_context_mode", { enabled: next, locale, location: "top_bar" });
+                setContextEnabled(next);
+              }}
               aria-label={SITE_COPY.nav.contextMode[locale]}
               className={`relative inline-flex h-4.5 w-8 shrink-0 items-center rounded-full border transition-colors ${
                 contextEnabled

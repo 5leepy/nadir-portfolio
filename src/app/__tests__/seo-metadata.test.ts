@@ -5,11 +5,24 @@ import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
 import { GET as getLlmsTxt } from "@/app/llms.txt/route";
 
+function resolveTitle(title: unknown): string {
+  if (typeof title === "string") return title;
+  if (title && typeof title === "object" && "absolute" in title) {
+    return String((title as { absolute: string }).absolute);
+  }
+  return String(title);
+}
+
 describe("Bilingual SEO metadata, sitemap, robots, and llms.txt", () => {
-  it("exports distinct ID and EN titles with hreflang alternates", () => {
-    expect(String(idMeta.title)).toContain("Nadir Nahdi");
-    expect(String(enMeta.title)).toContain("Nadir Nahdi");
-    expect(idMeta.title).not.toBe(enMeta.title);
+  it("exports distinct ID and EN titles with hreflang alternates and OG images", () => {
+    const idTitle = resolveTitle(idMeta.title);
+    const enTitle = resolveTitle(enMeta.title);
+    expect(idTitle).toContain("Nadir Nahdi");
+    expect(enTitle).toContain("Nadir Nahdi");
+    expect(idTitle).not.toBe(enTitle);
+    expect(enTitle.length).toBeLessThanOrEqual(65);
+    expect(enMeta.openGraph?.images).toBeTruthy();
+    expect(enMeta.twitter?.images).toBeTruthy();
     expect(idMeta.alternates?.languages).toMatchObject({
       id: "https://nadir.my.id",
       en: "https://nadir.my.id/en",
