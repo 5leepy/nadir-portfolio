@@ -706,8 +706,8 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     },
     stackAnchors: ["Android T3", "ZTE F670L", "AdGuard", "UniFi", "Hikvision", "ESP32"],
     metrics: [
-      { value: 125, suffix: "→205", label: { id: "Mbps Throughput", en: "Mbps Throughput" } },
-      { value: 1, suffix: "00%", label: { id: "Rollback Ready", en: "Rollback Ready" } },
+      { value: 205, suffix: " Mbps", label: { id: "Peak (dari 125 Mbps)", en: "Peak (from 125 Mbps)" } },
+      { value: 100, suffix: "%", label: { id: "Rollback Ready", en: "Rollback Ready" } },
     ],
     problem: {
       id: [
