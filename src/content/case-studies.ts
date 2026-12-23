@@ -4,13 +4,14 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
   {
     slug: "thinkbox",
     index: "01",
+    domains: ["infra", "automation"],
     category: {
-      id: "Infrastructure & Automation",
-      en: "Infrastructure & Automation",
+      id: "IT Infra & Automation",
+      en: "IT Infra & Automation",
     },
     title: {
-      id: "Thinkbox — Homelab 24/7, n8n & Local AI",
-      en: "Thinkbox — 24/7 Homelab, n8n & Local AI",
+      id: "Thinkbox — Homelab 24/7, Docker & n8n Ops",
+      en: "Thinkbox — 24/7 Homelab, Docker & n8n Ops",
     },
     summary: {
       id: [
@@ -20,9 +21,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
         { anchor: "Docker" },
         ", bot kontrol ",
         { anchor: "GoWA" },
-        ", dan eksperimen ",
-        { anchor: "AI agent" },
-        ".",
+        ", dan auto-backup mingguan.",
       ],
       en: [
         "A recycled ThinkPad (16 GB RAM) running ",
@@ -31,9 +30,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
         { anchor: "Docker" },
         " containers, a ",
         { anchor: "GoWA" },
-        " ops bot, and ",
-        { anchor: "AI agent" },
-        " experiments.",
+        " ops bot, and automated weekly backups.",
       ],
     },
     stackAnchors: ["Debian 13", "Docker", "n8n", "GoWA", "Caddy", "Tailscale"],
@@ -44,20 +41,20 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     ],
     problem: {
       id: [
-        "Butuh lingkungan server pribadi yang hemat listrik untuk otomasi harian, media keluarga, arsip dokumen, dan tempat menguji ",
+        "Butuh lingkungan server pribadi yang hemat listrik untuk otomasi harian, arsip dokumen, media keluarga, dan sandbox menguji ",
         { anchor: "Docker" },
         " stack tanpa sewa server mahal tiap bulan.",
       ],
       en: [
-        "Needed a low-power personal server for daily automation, family media, document archiving, and testing ",
+        "Needed a low-power personal server for daily automation, document archiving, family media, and testing ",
         { anchor: "Docker" },
-        " stacks without recurring heavy cloud bills.",
+        " stacks without heavy monthly cloud bills.",
       ],
     },
     constraints: [
       {
         id: [
-          "Hardware apa adanya: ThinkPad E14 Gen 1, RAM 16 GB, thermal laptop yang harus dijaga.",
+          "Hardware apa adanya: ThinkPad E14 Gen 1, RAM 16 GB, suhu laptop harus tetap terjaga.",
         ],
         en: [
           "Existing hardware only: ThinkPad E14 Gen 1, 16 GB RAM, strict laptop thermals.",
@@ -65,7 +62,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       },
       {
         id: [
-          "Semua akses internal lewat ",
+          "Akses internal lewat ",
           { anchor: "Caddy" },
           " + ",
           { anchor: "Tailscale" },
@@ -76,12 +73,12 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
           { anchor: "Caddy" },
           " + ",
           { anchor: "Tailscale" },
-          " with zero LAN IPs or credentials exposed publicly.",
+          " with zero LAN IPs or secrets exposed publicly.",
         ],
       },
       {
         id: [
-          "Pemisahan hak akses bot kontrol server (Admin vs Member) dengan rate-limiter.",
+          "Pemisahan hak akses bot kontrol server (Admin vs Member) lengkap dengan rate-limiter.",
         ],
         en: [
           "Role separation on server-control commands (Admin vs Member) with rate limiting.",
@@ -91,241 +88,320 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     workflow: [
       {
         id: [
-          "Dikelola dari workspace berbasis ",
-          { anchor: "AGENTS.md" },
-          ", runbook terstruktur, dan custom skill ",
-          { anchor: "thinkbox-deploy" },
-          " supaya deploy & health check konsisten.",
+          "Migrasi host ke ",
+          { anchor: "Debian 13" },
+          " headless, mengelola 20+ stack via Dockge pada jaringan internal bersama, dan memantau kesehatan via Uptime Kuma + Beszel.",
         ],
         en: [
-          "Operated via an ",
-          { anchor: "AGENTS.md" },
-          " workspace, structured runbooks, and a custom ",
-          { anchor: "thinkbox-deploy" },
-          " skill for repeatable deployments.",
+          "Migrated host to headless ",
+          { anchor: "Debian 13" },
+          ", orchestrating 20+ stacks via Dockge on a shared network with Uptime Kuma + Beszel monitoring.",
         ],
       },
       {
         id: [
-          "Alur ",
+          "Merangkai ",
           { anchor: "n8n" },
           " + ",
           { anchor: "GoWA" },
-          " untuk cek disk, restart service, alert Uptime Kuma, auto-backup mingguan, dan perintah download via chat.",
+          " untuk cek disk, restart service, alert Uptime Kuma, dan notifikasi backup mingguan langsung ke WhatsApp.",
         ],
         en: [
           "Connected ",
           { anchor: "n8n" },
           " + ",
           { anchor: "GoWA" },
-          " for disk checks, service restarts, Uptime Kuma alerts, weekly auto-backups, and chat commands.",
+          " for disk checks, service restarts, Uptime Kuma alerts, and weekly backup notifications via WhatsApp.",
         ],
       },
       {
         id: [
-          "Eksperimen terpisah di VPS pribadi: ",
-          { anchor: "Hermes Agent" },
-          " + model open-weight (",
-          { anchor: "Gemma 4" },
-          ") sambil menjaga batas TPM dan biaya.",
+          "Mendokumentasikan runbook dan skill deploy (",
+          { anchor: "AGENTS.md" },
+          ") agar perawatan dan pembaruan stack selalu konsisten.",
         ],
         en: [
-          "Parallel VPS experiment: ",
-          { anchor: "Hermes Agent" },
-          " + open-weight models (",
-          { anchor: "Gemma 4" },
-          ") while tracking TPM limits and cost.",
+          "Documented runbooks and a deploy SOP (",
+          { anchor: "AGENTS.md" },
+          ") so updates and maintenance stay predictable.",
         ],
       },
     ],
     outcome: {
       id: [
-        "Server berjalan stabil 24/7 sebagai tulang punggung otomasi pribadi sekaligus sandbox nyata buat belajar ops, jaringan, dan ",
-        { anchor: "AI workflow" },
-        " tanpa risiko di server produksi.",
+        "Server berjalan stabil 24/7 sebagai tulang punggung otomasi harian sekaligus lingkungan latihan nyata untuk ops Linux, jaringan, dan backup.",
       ],
       en: [
-        "Runs reliably 24/7 as the backbone for personal automation and a real-world sandbox for ops, networking, and ",
-        { anchor: "AI workflows" },
-        ".",
+        "Runs steadily 24/7 as the backbone for daily automation and a real-world lab for Linux ops, networking, and backups.",
       ],
     },
-    humanVsAi: {
-      human: {
-        id: "Memilih ThinkPad bekas (16 GB) dibanding cloud mahal, menetapkan aturan role Admin/Member, serta mengaudit disk & keamanan lokal.",
-        en: "Chose a recycled 16 GB ThinkPad over recurring cloud costs, defined Admin/Member bot rules, and audited disk/security limits.",
+    behindTheWork: {
+      myRole: {
+        id: "Arsitektur Linux/Docker, kontrol akses bot, audit thermal/disk, dan runbook perawatan.",
+        en: "Linux/Docker architecture, bot access rules, thermal/disk audits, and maintenance runbooks.",
       },
-      ai: {
-        id: "Merapikan runbook, menyusun custom skill thinkbox-deploy, dan membantu debugging Docker/Caddy/n8n lintas sesi.",
-        en: "Structured runbooks, authored the thinkbox-deploy skill, and assisted Docker/Caddy/n8n troubleshooting across sessions.",
-      },
-    },
-    contextNote: {
-      label: {
-        id: "THINKBOX GUARDRAIL",
-        en: "THINKBOX GUARDRAIL",
-      },
-      body: {
-        id: [
-          "Seluruh alamat IP lokal, subnet, dan token webhook sengaja dibersihkan dari studi kasus ini. Dokumentasi aslinya dikunci di repo privat dengan aturan ",
-          { anchor: "read-only" },
-          " sebelum mutasi.",
-        ],
-        en: [
-          "All local IPs, subnets, and webhook tokens are stripped from this public case study. Real runbooks stay in a private repo guarded by ",
-          { anchor: "read-only" },
-          " audits first.",
-        ],
+      tradeOff: {
+        id: "Memaksimalkan ThinkPad 16 GB bekas dibanding bayar VPS bulanan—hemat biaya, tapi disiplin manajemen RAM & storage.",
+        en: "Repurposed an existing 16 GB ThinkPad over monthly VPS spend—low cost, strict RAM & storage discipline.",
       },
     },
     diagramKey: "thinkbox",
   },
   {
-    slug: "antricas",
+    slug: "alhijaz",
     index: "02",
+    domains: ["automation"],
     category: {
-      id: "Operational PWA & Bots",
-      en: "Operational PWA & Bots",
+      id: "B2B Automation · Client Case Study",
+      en: "B2B Automation · Client Case Study",
     },
     title: {
-      id: "AntriCas & EV Fleet Queue Ops",
-      en: "AntriCas & EV Fleet Queue Ops",
+      id: "Al Hijaz Carpet — Otomasi 154+ Visual Katalog B2B",
+      en: "Al Hijaz Carpet — Automating 154+ B2B Catalog Visuals",
     },
     summary: {
       id: [
-        "Koordinasi antrean armada taksi listrik & charging station berbasis ",
-        { anchor: "PWA" },
-        " mobile-first dan transfer ",
-        { anchor: "QR" },
-        " lokal.",
+        "Mengubah 1 foto kepingan sampel ubin 50×50 cm menjadi 154+ visualisasi ruang kantor (44 seri) lewat alur ",
+        { anchor: "n8n" },
+        " + ",
+        { anchor: "Google Drive" },
+        " review tim.",
       ],
       en: [
-        "Mobile-first ",
-        { anchor: "PWA" },
-        " and local ",
-        { anchor: "QR" },
-        " transfer architecture for EV taxi fleet queues and charging stations.",
+        "Turned single 50×50 cm tile swatches into 154+ office room visualizations across 44 product lines via an ",
+        { anchor: "n8n" },
+        " + ",
+        { anchor: "Google Drive" },
+        " team approval workflow.",
       ],
     },
-    stackAnchors: ["Next.js", "TypeScript", "PWA", "QR Scanner", "lz-string"],
+    stackAnchors: ["n8n", "Gemini Image", "Google Drive", "Human-in-the-Loop"],
     metrics: [
-      { value: 1, suffix: "-tap", label: { id: "Panggil Antrean", en: "Call Next Queue" } },
-      { value: 0, suffix: "", label: { id: "Setup Berat", en: "Heavy Backend Req." } },
+      { value: 44, suffix: " seri", label: { id: "Seri Carpet Tiles", en: "Carpet Tile Lines" } },
+      { value: 154, suffix: "+", label: { id: "Visual Ruangan", en: "Room Visuals Live" } },
+      { value: 4, suffix: " tipe", label: { id: "Skenario Ruang", en: "Office Scenarios" } },
     ],
     problem: {
       id: [
-        "Di lapangan, koordinasi antrean driver EV dan giliran pengisian daya di SPKLU sering mengandalkan chat manual yang rawan terlewat saat jam ramai.",
+        "Pembeli B2B untuk karpet ubin 50×50 cm butuh melihat motif terpasang di ruang rapat, ruang direktur, area kerja, dan koridor—sementara menggelar puluhan seri untuk foto lokasi fisik terlalu mahal dan lambat.",
       ],
       en: [
-        "On the ground, EV driver dispatch and charging-station turns rely heavily on manual group chats that become noisy during peak hours.",
+        "B2B buyers of 50×50 cm carpet tiles need to see patterns installed across meeting rooms, executive suites, work floors, and corridors—yet staging physical shoots for dozens of lines was slow and expensive.",
       ],
     },
     constraints: [
       {
         id: [
-          "Operator lapangan kerja pakai HP satu tangan—tombol aksi utama harus besar, kontras, dan cepat.",
+          "Proporsi motif garis, skala ubin 50×50 cm, dan pencahayaan ruangan harus tetap realistis agar tidak menyesatkan pembeli B2B.",
         ],
         en: [
-          "Field operators work one-handed on phones—primary actions must be large, crisp, and fast.",
+          "Tile scale, line geometry, and room lighting must stay realistic so B2B buyers are never misled.",
         ],
       },
       {
         id: [
-          "Jaringan di basement/parkiran bisa tidak stabil, sehingga state lokal dan sinkronisasi ringan jadi krusial.",
+          "Tim editor klien tidak perlu belajar software baru—seluruh hasil wajib mendarat rapi di folder ",
+          { anchor: "Google Drive" },
+          " untuk diseleksi sebelum tayang.",
         ],
         en: [
-          "Basement and station signals drop unpredictably, so lightweight local-first state matters.",
+          "Client editors should not have to learn new tools—outputs land directly in ",
+          { anchor: "Google Drive" },
+          " review folders for final approval.",
         ],
       },
       {
         id: [
-          "Detail internal operator dan endpoint privat tidak ditampilkan di studi kasus publik.",
+          "Proyek klien komersial (Jakarta & Surabaya): source code tetap privat, hasil nyatanya bisa dilihat langsung di katalog publik klien.",
         ],
         en: [
-          "Internal operator specifics and private endpoints stay redacted from the public write-up.",
+          "Commercial B2B engagement (Jakarta & Surabaya): source stays private while final catalog outputs are live publicly.",
         ],
       },
     ],
     workflow: [
       {
         id: [
-          "Merancang ",
-          { anchor: "AntriCas" },
-          " sebagai ",
-          { anchor: "PWA" },
-          " lokal dengan kompresi state via ",
-          { anchor: "lz-string" },
-          " dan serah terima antrean pakai ",
-          { anchor: "QR" },
-          " antar perangkat operator.",
+          "Tim klien cukup mengunggah foto kepingan sampel ubin mentah 50×50 cm per seri ke folder input.",
         ],
         en: [
-          "Designed ",
-          { anchor: "AntriCas" },
-          " as a local-first ",
-          { anchor: "PWA" },
-          " using ",
-          { anchor: "lz-string" },
-          " state compression and ",
-          { anchor: "QR" },
-          " handoff across operator devices.",
+          "Client team uploads raw 50×50 cm swatch photos per series into a shared input folder.",
         ],
       },
       {
         id: [
-          "Menyandingkan eksperimen dashboard antrean real-time dengan pola UX chat yang sudah akrab dipakai driver sehari-hari.",
+          "Pipeline ",
+          { anchor: "n8n" },
+          " + ",
+          { anchor: "Gemini" },
+          " memperluas 1 sampel menjadi 4 skenario ruang kantor secara konsisten (Ruang Rapat, Ruang Direktur, Area Kerja, Koridor).",
         ],
         en: [
-          "Paired the queue dashboard experiment with the familiar chat habits drivers already rely on daily.",
+          "An ",
+          { anchor: "n8n" },
+          " + ",
+          { anchor: "Gemini" },
+          " pipeline expands each swatch into 4 consistent office room views (Meeting Room, Director Room, Open Office, Corridor).",
+        ],
+      },
+      {
+        id: [
+          "Semua output masuk ke folder seleksi ",
+          { anchor: "Google Drive" },
+          " sehingga kendali kualitas tetap 100% di tangan tim klien sebelum tayang di website dan penawaran WhatsApp.",
+        ],
+        en: [
+          "Every image lands in a ",
+          { anchor: "Google Drive" },
+          " approval folder so the client's team keeps 100% quality sign-off before publishing.",
         ],
       },
     ],
     outcome: {
       id: [
-        "Alur panggil dan pantau antrean jadi lebih visual dan terstruktur—mengurangi salah urutan tanpa memaksa driver belajar aplikasi yang rumit.",
+        "44 seri Carpet Tiles diproduksi konsisten menjadi 154+ foto ruangan siap katalog yang kini tayang resmi di situs klien—tanpa sewa studio fisik.",
       ],
       en: [
-        "Made queue visibility and call-outs faster and clearer without forcing drivers to learn complex new software.",
+        "44 carpet tile lines shipped as 154+ consistent catalog-ready room visuals now live on the client's site—without renting physical shoot locations.",
       ],
     },
-    humanVsAi: {
-      human: {
-        id: "Memetakan friksi nyata antrean SPKLU & kerja satu tangan operator, lalu memilih pola QR lokal tahan sinyal lemah.",
-        en: "Mapped real EV station bottlenecks and one-handed operator habits, choosing low-signal-safe QR state handoff.",
+    behindTheWork: {
+      myRole: {
+        id: "Pemetaan alur kerja bersama klien, desain pipeline otomasi, uji sampel, dan integrasi Google Drive.",
+        en: "Client workflow discovery, automation pipeline design, sample testing, and Google Drive integration.",
       },
-      ai: {
-        id: "Mempercepat implementasi PWA mobile-first, kompresi state lz-string, dan tata letak tombol kontras tinggi.",
-        en: "Accelerated mobile-first PWA scaffolding, lz-string state compression, and high-contrast control layout.",
+      tradeOff: {
+        id: "Memasang folder review manusia sebelum tayang—bukan auto-publish—agar akurasi motif dan kualitas visual tetap terjaga.",
+        en: "Built a human approval folder instead of auto-publishing so pattern accuracy stays guaranteed.",
       },
     },
-    contextNote: {
-      label: {
-        id: "ARCHITECTURE NOTE",
-        en: "ARCHITECTURE NOTE",
-      },
-      body: {
+    diagramKey: "alhijaz",
+    liveUrl: "https://tech.nadir.my.id/studi-kasus/alhijaz-carpet",
+    liveLinkKind: "case-study",
+  },
+  {
+    slug: "field-tinkering",
+    index: "03",
+    domains: ["infra"],
+    category: {
+      id: "IT Infrastructure & Field Hardware",
+      en: "IT Infrastructure & Field Hardware",
+    },
+    title: {
+      id: "Field & Network Infrastructure (Ubiquiti, CCTV, Router & Hardware)",
+      en: "Field & Network Infrastructure (Ubiquiti, CCTV, Router & Hardware)",
+    },
+    summary: {
+      id: [
+        "Instalasi jaringan ",
+        { anchor: "Ubiquiti" },
+        " & CCTV ",
+        { anchor: "Hikvision" },
+        ", optimasi router rumah 125 → 205 Mbps + ",
+        { anchor: "AdGuard" },
+        ", sampai custom launcher head unit HR-V.",
+      ],
+      en: [
+        "On-site ",
+        { anchor: "Ubiquiti" },
+        " & ",
+        { anchor: "Hikvision" },
+        " CCTV deployments, 125 → 205 Mbps home router + ",
+        { anchor: "AdGuard" },
+        " tuning, and custom car head-unit software.",
+      ],
+    },
+    stackAnchors: ["Ubiquiti", "Hikvision", "ZTE F670L", "AdGuard", "Android T3"],
+    metrics: [
+      { value: 4, suffix: "+ yr", label: { id: "Pengalaman Lapangan", en: "Field Experience" } },
+      { value: 205, suffix: " Mbps", label: { id: "Peak (dari 125)", en: "Peak (from 125)" } },
+      { value: 100, suffix: "%", label: { id: "Rollback Ready", en: "Rollback Ready" } },
+    ],
+    problem: {
+      id: [
+        "Masalah IT di dunia nyata sering berada di level fisik dan jaringan—mulai dari WiFi bisnis putus-putus, Double NAT router ISP, konfigurasi mesin absensi kantor, sampai perangkat Android embedded yang lemot.",
+      ],
+      en: [
+        "Real IT problems often live at the physical and network layer—unstable office WiFi, ISP Double NAT, attendance-terminal SOPs, and sluggish embedded Android units.",
+      ],
+    },
+    constraints: [
+      {
         id: [
-          "Studi kasus ini fokus ke arsitektur ",
-          { anchor: "PWA" },
-          " dan keputusan UX lapangan. Logika privat operasional dan nama internal armada sengaja dihilangkan demi keamanan.",
+          "Setiap modifikasi perangkat wajib punya jalur kembali aman (backup & script rollback disiapkan sebelum ubah sistem).",
         ],
         en: [
-          "Focused strictly on ",
-          { anchor: "PWA" },
-          " architecture and field UX trade-offs. Private operational logic and internal fleet identifiers are intentionally omitted.",
+          "Every hardware change needs a clean rollback path (backups and restore scripts ready beforehand).",
         ],
       },
+      {
+        id: [
+          "Optimasi jaringan & DNS filtering tidak boleh mengganggu aplikasi penting pengguna harian.",
+        ],
+        en: [
+          "Network & DNS tuning must never disrupt critical everyday apps.",
+        ],
+      },
+    ],
+    workflow: [
+      {
+        id: [
+          "Menangani desain topologi, pemasangan, dan troubleshooting ",
+          { anchor: "Ubiquiti" },
+          " (UDM/AP), CCTV ",
+          { anchor: "Hikvision" },
+          ", serta penyusunan SOP operasional mesin absensi kantor.",
+        ],
+        en: [
+          "Handled topology design, installation, and troubleshooting for ",
+          { anchor: "Ubiquiti" },
+          " (UDM/AP), ",
+          { anchor: "Hikvision" },
+          " CCTV, and office attendance-terminal SOPs.",
+        ],
+      },
+      {
+        id: [
+          "Mengeliminasi Double NAT di router ZTE F670L + TP-Link tanpa bridge mode, memasang ",
+          { anchor: "AdGuard" },
+          " dengan allowlist aman, serta membuat custom launcher & script kontrol untuk Android head unit Honda HR-V.",
+        ],
+        en: [
+          "Removed Double NAT on ZTE F670L + TP-Link without bridge mode, tuned ",
+          { anchor: "AdGuard" },
+          " safely, and built a custom launcher + rollback scripts for a Honda HR-V Android head unit.",
+        ],
+      },
+    ],
+    outcome: {
+      id: [
+        "Jaringan klien & rumah berjalan stabil (throughput naik 125 → 205 Mbps), SOP perangkat terdokumentasi rapi, dan catatan teknisnya dibagikan di logbook publik.",
+      ],
+      en: [
+        "Reliable client and home networks (throughput up from 125 to 205 Mbps), clean device SOPs, and public troubleshooting write-ups.",
+      ],
     },
-    diagramKey: "antricas",
-    liveUrl: "https://antrian-greensm.vercel.app",
-    repoUrl: "https://github.com/5leepy/antrian-hp",
+    behindTheWork: {
+      myRole: {
+        id: "Survey lokasi, instalasi fisik, diagnosa jaringan/hardware langsung, dan penyusunan SOP/runbook.",
+        en: "Site surveys, physical installation, direct network/hardware diagnostics, and SOP documentation.",
+      },
+      tradeOff: {
+        id: "Mengoptimalkan perangkat ISP yang ada tanpa bridge mode agar mudah dirawat—plus selalu menyiapkan script rollback.",
+        en: "Optimized existing ISP hardware without bridge mode for easier maintenance—always paired with rollback scripts.",
+      },
+    },
+    diagramKey: "field-tinkering",
+    liveUrl: "https://5leepy.github.io",
+    liveLinkKind: "case-study",
   },
   {
     slug: "papafadhel",
-    index: "03",
+    index: "04",
+    domains: ["web"],
     category: {
-      id: "Community Product",
-      en: "Community Product",
+      id: "Web App · Community PWA",
+      en: "Web App · Community PWA",
     },
     title: {
       id: "PAPAFADHEL Padel — Americano 21 PWA",
@@ -334,16 +410,20 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     summary: {
       id: [
         "Aplikasi komunitas padel dengan algoritma rotasi 4-tier yang adil dan scoreboard courtside layar penuh berbasis ",
+        { anchor: "Next.js" },
+        ", ",
         { anchor: "Supabase" },
         " & ",
-        { anchor: "motion" },
+        { anchor: "Wake Lock" },
         ".",
       ],
       en: [
-        "Padel community app featuring a fair 4-tier rotation algorithm and a full-screen courtside scoreboard powered by ",
+        "Padel community app featuring a fair 4-tier rotation engine and full-screen courtside scoreboard built with ",
+        { anchor: "Next.js" },
+        ", ",
         { anchor: "Supabase" },
         " & ",
-        { anchor: "motion" },
+        { anchor: "Wake Lock" },
         ".",
       ],
     },
@@ -354,50 +434,46 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     ],
     problem: {
       id: [
-        "Mencatat skor dan membagi rotasi partner/lawan secara manual di grup chat sering bikin pemain nunggu dobel, pasangan itu-itu saja, dan layar HP mati di pinggir lapangan.",
+        "Mencatat skor dan membagi rotasi partner secara manual di grup chat sering bikin pemain menunggu dobel, pasangan berulang, dan layar HP mati di pinggir lapangan.",
       ],
       en: [
-        "Tracking scores and rotating partners manually caused double-rests, repeated matchups, and phone screens locking mid-match courtside.",
+        "Manual score tracking and partner rotation in group chats caused double rests, repeated pairings, and phone screens locking courtside.",
       ],
     },
     constraints: [
       {
         id: [
-          "Dipakai langsung di tepi lapangan: orientasi vertikal/horizontal, layar tidak boleh redup (",
+          "Dipakai langsung di tepi lapangan: orientasi vertikal/horizontal, layar tetap menyala (",
           { anchor: "Wake Lock" },
           "), input cepat tap +1 / swipe -1.",
         ],
         en: [
-          "Used courtside in real matches: portrait/landscape layouts, ",
+          "Used live courtside: portrait/landscape layouts, ",
           { anchor: "Wake Lock" },
           " active, tap +1 / swipe -1 scoring.",
         ],
       },
       {
         id: [
-          "Grup 8+ pemain termasuk pemain telat harus tetap seimbang tanpa bikin rotasi terkunci.",
+          "Grup 8+ pemain termasuk pemain telat harus tetap seimbang tanpa mengunci pasangan.",
         ],
         en: [
-          "8+ players including late joiners must rotate fairly without locking pairings.",
+          "8+ players including late arrivals must rotate fairly without locking pairs.",
         ],
       },
     ],
     workflow: [
       {
         id: [
-          "Diskusi dan audit log sesi nyata bareng ",
-          { anchor: "Antigravity" },
-          " untuk mendeteksi kenapa pasangan sempat stuck, lalu merancang rotasi 4-tier (anti-double-rest, batas 2 match beruntun, auto-mix, dan balancing tipis).",
+          "Mengaudit log sesi pertandingan nyata untuk mendeteksi penyebab pasangan stuck, lalu merancang rotasi 4-tier (anti-double-rest, batas 2 match beruntun, auto-mix, dan balancing tipis).",
         ],
         en: [
-          "Audited real match logs with ",
-          { anchor: "Antigravity" },
-          " to catch pairing lockups, then tuned a 4-tier rotation (anti-double-rest, max 2 consecutive games, auto-mix, subtle strength balance).",
+          "Audited real match logs to find pairing lockups, then tuned a 4-tier rotation (anti-double-rest, 2-game cap, auto-mix, subtle balance).",
         ],
       },
       {
         id: [
-          "Menambahkan pengunci PIN sesi, antrean skor tahan koneksi goyang, serta halaman podium & arsip.",
+          "Menambahkan pengunci PIN sesi, antrean skor tahan koneksi goyang, serta podium & arsip pertandingan.",
         ],
         en: [
           "Added session PIN locks, offline-tolerant score queuing, plus podium and session archives.",
@@ -406,45 +482,147 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     ],
     outcome: {
       id: [
-        "Dipakai rutin komunitas padel di Surabaya—mengubah manajemen turnamen santai dari rekap WA manual jadi scoreboard digital yang ringan dan seru dipakai.",
+        "Dipakai rutin oleh komunitas padel di Surabaya—mengubah rekap WA manual jadi papan skor digital yang ringan dan responsif.",
       ],
       en: [
-        "Used live by the Surabaya padel community—turning chaotic chat tallies into a responsive courtside scoreboard.",
+        "Used weekly by the Surabaya padel community—turning manual chat tallies into a fast courtside scoreboard.",
       ],
     },
-    humanVsAi: {
-      human: {
-        id: "Menemukan pola pasangan yang stuck dari sesi main asli, menetapkan batas 2 match beruntun, dan menguji kenyamanan di pinggir lapangan.",
-        en: "Spotted real pairing lockups from live games, set the 2-game cap, and validated usability courtside.",
+    behindTheWork: {
+      myRole: {
+        id: "Desain UX courtside, analisa log pertandingan nyata, tuning algoritma rotasi, dan rilis PWA.",
+        en: "Courtside UX design, live match-log analysis, rotation algorithm tuning, and PWA deployment.",
       },
-      ai: {
-        id: "Membantu merumuskan & mensimulasikan logika rotasi 4-tier, PIN sesi, serta transisi scoreboard.",
-        en: "Helped formulate and simulate the 4-tier rotation logic, session PIN locks, and scoreboard motion.",
-      },
-    },
-    contextNote: {
-      label: {
-        id: "SIMULATION FIRST",
-        en: "SIMULATION FIRST",
-      },
-      body: {
-        id: [
-          "Algoritma pairing tidak langsung diklaim beres—setiap revisi disimulasikan dulu dengan log pertandingan kemarin untuk menguji seberapa merata distribusi partner & waktu istirahatnya.",
-        ],
-        en: [
-          "Every rotation tweak was simulated against real past match logs before shipping to check partner variety and rest fairness.",
-        ],
+      tradeOff: {
+        id: "Menguji setiap revisi pairing lewat simulasi log sesi sebelumnya dulu dibanding langsung rilis ke lapangan.",
+        en: "Simulated every pairing tweak against real past logs before shipping to avoid mid-game fairness bugs.",
       },
     },
     diagramKey: "papafadhel",
     liveUrl: "https://papafadhel-padel.vercel.app",
+    liveLinkKind: "demo",
+  },
+  {
+    slug: "antricas",
+    index: "05",
+    domains: ["web"],
+    category: {
+      id: "Web App · Operational PWA",
+      en: "Web App · Operational PWA",
+    },
+    title: {
+      id: "AntriCas & EV Fleet Queue Ops",
+      en: "AntriCas & EV Fleet Queue Ops",
+    },
+    summary: {
+      id: [
+        "Arsitektur ",
+        { anchor: "PWA" },
+        " mobile-first dan transfer state ",
+        { anchor: "QR" },
+        " lokal untuk koordinasi antrean driver EV & charging station.",
+      ],
+      en: [
+        "Mobile-first ",
+        { anchor: "PWA" },
+        " and local ",
+        { anchor: "QR" },
+        " state-handoff architecture for EV driver dispatch and charging-station queues.",
+      ],
+    },
+    stackAnchors: ["Next.js", "TypeScript", "PWA", "QR Scanner", "lz-string"],
+    metrics: [
+      { value: 1, suffix: "-tap", label: { id: "Panggil Antrean", en: "Call Next Queue" } },
+      { value: 0, suffix: "", label: { id: "Backend Berat", en: "Heavy Backend Req." } },
+    ],
+    problem: {
+      id: [
+        "Di lapangan, koordinasi antrean driver EV dan giliran pengisian daya sering mengandalkan chat manual yang rawan terlewat saat jam sibuk.",
+      ],
+      en: [
+        "On the ground, EV driver dispatch and charging turns rely on manual group chats that get noisy during peak hours.",
+      ],
+    },
+    constraints: [
+      {
+        id: [
+          "Operator lapangan bekerja satu tangan di HP—tombol panggil utama harus besar, kontras, dan cepat.",
+        ],
+        en: [
+          "Field operators work one-handed on phones—primary call actions must be large, crisp, and fast.",
+        ],
+      },
+      {
+        id: [
+          "Sinyal di basement/parkiran sering goyang, sehingga state lokal yang ringan menjadi kunci.",
+        ],
+        en: [
+          "Basement and station signals drop unpredictably, making lightweight local-first state essential.",
+        ],
+      },
+    ],
+    workflow: [
+      {
+        id: [
+          "Membangun ",
+          { anchor: "AntriCas" },
+          " sebagai ",
+          { anchor: "PWA" },
+          " lokal dengan kompresi state ",
+          { anchor: "lz-string" },
+          " dan serah terima antrean lewat ",
+          { anchor: "QR" },
+          " antar perangkat operator.",
+        ],
+        en: [
+          "Built ",
+          { anchor: "AntriCas" },
+          " as a local-first ",
+          { anchor: "PWA" },
+          " with ",
+          { anchor: "lz-string" },
+          " state compression and ",
+          { anchor: "QR" },
+          " handoff across devices.",
+        ],
+      },
+      {
+        id: [
+          "Memadukan tampilan papan antrean visual dengan pola komunikasi chat yang sudah akrab dipakai driver.",
+        ],
+        en: [
+          "Paired visual queue tracking with familiar chat patterns drivers already use daily.",
+        ],
+      },
+    ],
+    outcome: {
+      id: [
+        "Menghasilkan prototipe operasional yang rapi dan tahan sinyal lemah; source code publik tersedia di GitHub untuk studi arsitektur.",
+      ],
+      en: [
+        "Produced a lean, low-signal-safe operational prototype; public source code is available on GitHub.",
+      ],
+    },
+    behindTheWork: {
+      myRole: {
+        id: "Pemetaan alur antrean lapangan, desain UI satu tangan, dan implementasi PWA local-first.",
+        en: "Field queue mapping, one-handed mobile UI design, and local-first PWA implementation.",
+      },
+      tradeOff: {
+        id: "Memilih state lokal + transfer QR daripada backend real-time berat agar tetap jalan saat sinyal parkiran lemah.",
+        en: "Picked local state + QR handoff over a heavy live backend so operators keep moving in low-signal basements.",
+      },
+    },
+    diagramKey: "antricas",
+    repoUrl: "https://github.com/5leepy/antrian-hp",
   },
   {
     slug: "muara",
-    index: "04",
+    index: "06",
+    domains: ["web", "automation"],
     category: {
-      id: "Full-Stack Business App",
-      en: "Full-Stack Business App",
+      id: "Web App · Full-Stack",
+      en: "Web App · Full-Stack",
     },
     title: {
       id: "Muara — MUA Operations Suite",
@@ -452,149 +630,120 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     },
     summary: {
       id: [
-        "Platform manajemen bisnis MUA (jadwal, invoice, alur WA, offline-first) yang dibangun dengan ",
+        "Aplikasi manajemen bisnis jasa (jadwal, invoice, alur WA, offline-first) dengan ",
         { anchor: "Next.js" },
         ", ",
         { anchor: "Drizzle" },
         ", ",
-        { anchor: "Neon" },
-        ", dan kontrak ",
-        { anchor: "AGENTS.md" },
-        " RFC 2119.",
+        { anchor: "Neon Postgres" },
+        ", dan batas modul CI.",
       ],
       en: [
-        "MUA business operations platform (calendar, invoicing, WA workflow, offline-first) built with ",
+        "Service-business operations suite (bookings, invoicing, WA workflow, offline-first) built with ",
         { anchor: "Next.js" },
         ", ",
         { anchor: "Drizzle" },
         ", ",
-        { anchor: "Neon" },
-        ", and RFC 2119 ",
-        { anchor: "AGENTS.md" },
-        " guardrails.",
+        { anchor: "Neon Postgres" },
+        ", and CI boundary checks.",
       ],
     },
     stackAnchors: ["Next.js", "Drizzle", "Neon Postgres", "NextAuth", "AGENTS.md"],
     metrics: [
-      { value: 0, suffix: "", label: { id: "AI Slop Leaks", en: "Boundary Violations" } },
+      { value: 0, suffix: "", label: { id: "Pelanggaran Modul", en: "Boundary Violations" } },
       { value: 1, suffix: "st", label: { id: "Offline-First Sync", en: "Offline-First UX" } },
     ],
     problem: {
       id: [
-        "Bisnis jasa kreatif seperti MUA sering kewalahan melacak jadwal booking, termin pembayaran, pembuatan invoice rapi, dan briefing tim yang tercecer di chat.",
+        "Bisnis jasa kreatif sering kesulitan melacak jadwal booking, termin pembayaran, invoice rapi, dan briefing tim yang tercecer di chat.",
       ],
       en: [
-        "Service businesses like makeup studios juggle scattered bookings, partial payments, invoices, and team briefings across chat threads.",
+        "Creative service businesses juggle scattered bookings, partial payments, invoices, and team briefings across chat threads.",
       ],
     },
     constraints: [
       {
         id: [
-          "Tampilan mobile harus rapi dan ringan; bug kecil seperti tombol 'Salin Rekening' ikut ter-export ke gambar PNG invoice harus benar-benar bersih.",
+          "Tampilan mobile harus bersih dan hasil ekspor PNG invoice tidak boleh bocor elemen UI seperti tombol salin.",
         ],
         en: [
-          "Mobile views must stay crisp; subtle bugs like UI buttons accidentally leaking into exported PNG invoices must be eliminated.",
+          "Mobile screens must stay crisp and exported invoice PNGs must never leak stray UI buttons.",
         ],
       },
       {
         id: [
-          "Pengembangan bareng banyak sesi ",
-          { anchor: "AI agent" },
-          " butuh kontrak arsitektur ketat agar kode tidak melar atau tabrakan.",
+          "Codebase multi-modul membutuhkan kontrak arsitektur yang dijaga CI agar perubahan tetap terisolasi.",
         ],
         en: [
-          "Multi-session ",
-          { anchor: "AI agent" },
-          " development requires strict architectural contracts so modules never collide.",
+          "Multi-module codebase requires CI-checked architectural contracts so changes stay isolated.",
         ],
       },
     ],
     workflow: [
       {
         id: [
-          "Arsitektur full-stack ",
+          "Membangun fondasi full-stack ",
           { anchor: "Next.js" },
           " + ",
           { anchor: "Drizzle" },
           " ORM + ",
           { anchor: "Neon Postgres" },
-          " dengan skema terstruktur.",
+          " dengan sinkronisasi offline-first.",
         ],
         en: [
-          "Full-stack ",
+          "Built a full-stack ",
           { anchor: "Next.js" },
           " + ",
           { anchor: "Drizzle" },
           " ORM + ",
           { anchor: "Neon Postgres" },
-          " foundation with clean relational schema.",
+          " foundation with offline-first sync.",
         ],
       },
       {
         id: [
-          "Merancang ",
+          "Menetapkan aturan ",
           { anchor: "AGENTS.md" },
-          " Level-0 memakai kata kunci RFC 2119 (MUST / MUST NOT) dan script CI ",
+          " RFC 2119 yang diverifikasi otomatis lewat script CI ",
           { anchor: "verify-worker-boundaries.mjs" },
           ".",
         ],
         en: [
-          "Authored a Level-0 ",
+          "Enforced RFC 2119 ",
           { anchor: "AGENTS.md" },
-          " protocol using RFC 2119 keywords (MUST / MUST NOT) enforced by ",
+          " module rules automatically via ",
           { anchor: "verify-worker-boundaries.mjs" },
-          ".",
+          " in CI.",
         ],
       },
     ],
     outcome: {
       id: [
-        "Menjadi fondasi produk SaaS yang tumbuh bertahap—membuktikan bahwa disiplin governance membuat kerja bareng ",
-        { anchor: "AI agent" },
-        " tetap bersih dalam jangka panjang.",
+        "Menjadi fondasi produk operasional bisnis yang rapi, tahan regresi, dan siap dikembangkan bertahap.",
       ],
       en: [
-        "Serves as a clean evolving product foundation—proving disciplined governance keeps ",
-        { anchor: "AI agent" },
-        "-built code maintainable.",
+        "Serves as a clean, regression-resistant business ops foundation ready to grow incrementally.",
       ],
     },
-    humanVsAi: {
-      human: {
-        id: "Menangkap bug UX nyata (tombol salin ikut ter-export ke PNG invoice) dan mengunci kontrak arsitektur lintas modul.",
-        en: "Caught real UX flaws (copy button leaking into exported invoice PNGs) and set cross-module boundaries.",
+    behindTheWork: {
+      myRole: {
+        id: "Desain alur bisnis, QA UX mobile/invoice, skema database, dan kontrak boundary CI.",
+        en: "Business flow design, mobile/invoice UX QA, database schema, and CI boundary governance.",
       },
-      ai: {
-        id: "Menulis skema Drizzle/Neon, fitur offline-first, dan CI verifier sesuai aturan AGENTS.md RFC 2119.",
-        en: "Implemented Drizzle/Neon schemas, offline-first flows, and CI verifiers under RFC 2119 AGENTS.md rules.",
-      },
-    },
-    contextNote: {
-      label: {
-        id: "AI GOVERNANCE",
-        en: "AI GOVERNANCE",
-      },
-      body: {
-        id: [
-          "Nama bisnis klien privat disamarkan. Nilai jual rekayasanya ada di boundary check otomatis yang mencegah ",
-          { anchor: "AI agent" },
-          " menyentuh file di luar wilayah tugasnya.",
-        ],
-        en: [
-          "Private client details are generalized. The engineering highlight is automated boundary enforcement preventing ",
-          { anchor: "AI agents" },
-          " from drifting out of scope.",
-        ],
+      tradeOff: {
+        id: "Investasi awal menulis boundary check CI—sedikit lebih ketat di depan, tapi menjaga codebase tetap bersih jangka panjang.",
+        en: "Upfront CI boundary checks add minor friction early while keeping the codebase clean long-term.",
       },
     },
     diagramKey: "muara",
   },
   {
     slug: "printing-ops",
-    index: "05",
+    index: "07",
+    domains: ["automation"],
     category: {
-      id: "Pragmatic No-AI Automation",
-      en: "Pragmatic No-AI Automation",
+      id: "Automation · Zero-LLM",
+      en: "Automation · Zero-LLM",
     },
     title: {
       id: "Zero-Token Printing Stock Ops",
@@ -602,18 +751,18 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     },
     summary: {
       id: [
-        "Monitoring bahan baku usaha percetakan di Surabaya via ",
+        "Monitoring stok bahan baku usaha percetakan Surabaya via ",
         { anchor: "GoWA" },
-        " dan dashboard read-only—sengaja dibuat ",
+        " dan dashboard read-only—sengaja ",
         { anchor: "tanpa LLM" },
         " agar 0 biaya token.",
       ],
       en: [
-        "Raw-material stock monitoring for a Surabaya printing business via ",
+        "Raw-material stock tracking for a Surabaya print shop via ",
         { anchor: "GoWA" },
-        " and a read-only dashboard—deliberately built ",
+        " and a read-only dashboard—deliberately ",
         { anchor: "zero-LLM" },
-        " for zero token cost.",
+        " for zero token bills.",
       ],
     },
     stackAnchors: ["GoWA", "Webhook", "Parser", "Dashboard", "Docker"],
@@ -623,240 +772,79 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     ],
     problem: {
       id: [
-        "Operator percetakan butuh mencatat pemakaian bahan baku langsung dari HP tanpa membuka aplikasi ERP yang ribet, sementara pemilik butuh peringatan sebelum stok habis.",
+        "Operator percetakan butuh mencatat pemakaian bahan baku langsung dari HP tanpa membuka ERP rumit, sementara pemilik butuh peringatan dini sebelum stok habis.",
       ],
       en: [
-        "Print-shop staff needed fast stock logging from phones without clunky ERP screens, while owners needed alerts before stock ran dry.",
+        "Print-shop staff needed quick stock logging from phones without complex ERP screens, while owners needed alerts before materials ran dry.",
       ],
     },
     constraints: [
       {
         id: [
-          "Tidak boleh ada halusinasi angka stok dan tidak perlu biaya langganan API LLM bulanan.",
+          "Angka stok tidak boleh meleset dan usaha tidak perlu dibebani biaya API bulanan.",
         ],
         en: [
-          "Zero tolerance for hallucinated stock counts and no monthly LLM API budget needed.",
+          "Stock counts cannot drift and the business should not carry recurring LLM API fees.",
         ],
       },
       {
         id: [
           "Webhook ",
           { anchor: "GoWA" },
-          " berjalan paralel (multi-URL) agar tidak mengganggu otomasi ",
+          " multi-URL berjalan paralel bersama ",
           { anchor: "n8n" },
-          " yang sudah ada.",
+          " tanpa bentrok.",
         ],
         en: [
           "Multi-URL ",
           { anchor: "GoWA" },
-          " webhooks must coexist alongside existing ",
+          " webhooks coexist cleanly alongside existing ",
           { anchor: "n8n" },
-          " automations without conflicts.",
-        ],
-      },
-      {
-        id: [
-          "Identitas klien disamarkan sebagai Surabaya Printing Business.",
-        ],
-        en: [
-          "Client identity is anonymized as a Surabaya Printing Business.",
+          " flows.",
         ],
       },
     ],
     workflow: [
       {
         id: [
-          "Format teks standar WhatsApp masuk melalui ",
+          "Pesan WA berformat standar masuk lewat ",
           { anchor: "GoWA" },
-          " → parser deterministik memvalidasi kode barang & jumlah → simpan riwayat transaksi.",
+          " → parser deterministik memvalidasi SKU & jumlah → mencatat transaksi stok.",
         ],
         en: [
-          "Standardized WhatsApp messages flow through ",
+          "Standardized WhatsApp entries flow through ",
           { anchor: "GoWA" },
-          " → deterministic parser validates SKU & quantity → logs transaction history.",
+          " → deterministic parser validates SKU & quantity → logs stock ledger.",
         ],
       },
       {
         id: [
-          "Dashboard web read-only menampilkan stok terkini, riwayat, ekspor CSV, dan alert WA otomatis saat mencapai batas minimum.",
+          "Dashboard web read-only menampilkan stok terkini, riwayat, ekspor CSV, dan alert WA otomatis saat menyentuh batas minimum.",
         ],
         en: [
-          "Read-only web dashboard shows live inventory, history, CSV export, and automated WA low-stock alerts.",
+          "Read-only web dashboard shows live stock, history, CSV export, and automated WA low-stock alerts.",
         ],
       },
     ],
     outcome: {
       id: [
-        "Solusi paling ramping untuk lantai produksi: nol biaya token, respons instan, dan tetap memakai aplikasi chat yang sudah dipakai tim setiap hari.",
+        "Solusi operasional yang cepat, nol biaya token, dan langsung masuk ke kebiasaan chat tim produksi.",
       ],
       en: [
-        "Leanest possible shop-floor fit: zero token bills, instant responses, and zero retraining beyond the chat app staff already use.",
+        "Fast, zero-token operational tracking that fits straight into the staff's existing chat routine.",
       ],
     },
-    humanVsAi: {
-      human: {
-        id: "Sengaja menolak pakai LLM demi akurasi stok 100% dan nol biaya token bulanan bagi pemilik percetakan.",
-        en: "Deliberately rejected LLMs for 100% stock accuracy and zero monthly token spend for the print shop.",
+    behindTheWork: {
+      myRole: {
+        id: "Pemetaan alur produksi percetakan, desain format input WA, parser transaksi, dan dashboard.",
+        en: "Print-shop workflow mapping, WA input format design, transaction parser, and read-only dashboard.",
       },
-      ai: {
-        id: "Membantu scaffold parser webhook GoWA, skema transaksi, dashboard read-only, dan alert otomatis.",
-        en: "Scaffolded the GoWA webhook parser, transaction schema, read-only dashboard, and automated alerts.",
-      },
-    },
-    contextNote: {
-      label: {
-        id: "WHY NO AI HERE",
-        en: "WHY NO AI HERE",
-      },
-      body: {
-        id: [
-          "Justru di portofolio AI, proyek ",
-          { anchor: "zero-LLM" },
-          " ini penting: membuktikan kita pakai AI karena memang cocok, bukan karena ikut tren.",
-        ],
-        en: [
-          "In an AI-focused portfolio, a ",
-          { anchor: "zero-LLM" },
-          " build proves judgment—picking AI when it fits, not by default.",
-        ],
+      tradeOff: {
+        id: "Sengaja menolak pakai LLM demi akurasi stok 100% dan Rp0 biaya token bulanan.",
+        en: "Deliberately skipped LLMs for 100% deterministic accuracy and zero recurring token spend.",
       },
     },
     diagramKey: "printing-ops",
-  },
-  {
-    slug: "field-tinkering",
-    index: "06",
-    category: {
-      id: "Hardware & Networking",
-      en: "Hardware & Networking",
-    },
-    title: {
-      id: "Beyond Software — Field & Hardware Tinkering",
-      en: "Beyond Software — Field & Hardware Tinkering",
-    },
-    summary: {
-      id: [
-        "Custom launcher head unit Android Honda HR-V, optimasi router & ",
-        { anchor: "AdGuard" },
-        " (125 → 205 Mbps), instalasi ",
-        { anchor: "UniFi" },
-        "/CCTV, sampai eksperimen ",
-        { anchor: "ESP32" },
-        ".",
-      ],
-      en: [
-        "Custom Android head-unit launcher (Honda HR-V), router & ",
-        { anchor: "AdGuard" },
-        " tuning (125 → 205 Mbps), ",
-        { anchor: "UniFi" },
-        "/CCTV field work, and ",
-        { anchor: "ESP32" },
-        " IoT experiments.",
-      ],
-    },
-    stackAnchors: ["Android T3", "ZTE F670L", "AdGuard", "UniFi", "Hikvision", "ESP32"],
-    metrics: [
-      { value: 205, suffix: " Mbps", label: { id: "Peak (dari 125 Mbps)", en: "Peak (from 125 Mbps)" } },
-      { value: 100, suffix: "%", label: { id: "Rollback Ready", en: "Rollback Ready" } },
-    ],
-    problem: {
-      id: [
-        "Banyak masalah teknis nyata nggak berhenti di browser—mulai dari jaringan Wi-Fi rumah yang Double NAT, head unit mobil yang lemot, sampai SOP mesin absensi kantor.",
-      ],
-      en: [
-        "Real technical problems rarely stay inside a browser—Double NAT home Wi-Fi, sluggish car head units, and office attendance-terminal SOPs all need hands-on debugging.",
-      ],
-    },
-    constraints: [
-      {
-        id: [
-          "Perangkat harus tetap aman di-rollback (backup & script rollback disiapkan sebelum ubah launcher mobil).",
-        ],
-        en: [
-          "Every hardware tweak needs a clean rollback path (backups and restore scripts before touching the car launcher).",
-        ],
-      },
-      {
-        id: [
-          "Optimasi DNS/Wi-Fi rumah tidak boleh mengganggu aplikasi penting keluarga.",
-        ],
-        en: [
-          "Home DNS/Wi-Fi tuning must never break everyday household apps.",
-        ],
-      },
-    ],
-    workflow: [
-      {
-        id: [
-          "Menggandeng ",
-          { anchor: "AI" },
-          " sebagai partner diagnosa topologi nyata: membaca konfigurasi, menguji asumsi port/WAN, hingga dokumentasi 3 file runbook jaringan.",
-        ],
-        en: [
-          "Used ",
-          { anchor: "AI" },
-          " to diagnose real network topology: tracing WAN/port assumptions and writing 3 clean network runbooks.",
-        ],
-      },
-      {
-        id: [
-          "Merakit custom launcher & script kontrol untuk Android head unit Allwinner T3 (Honda HR-V 2018), serta riset perangkat ",
-          { anchor: "ESP32" },
-          " & mesin absensi ",
-          { anchor: "Hikvision" },
-          ".",
-        ],
-        en: [
-          "Built a custom launcher and control/rollback scripts for an Allwinner T3 head unit (Honda HR-V 2018), plus ",
-          { anchor: "ESP32" },
-          " and ",
-          { anchor: "Hikvision" },
-          " terminal setups.",
-        ],
-      },
-    ],
-    outcome: {
-      id: [
-        "Throughput internet naik dari ~125 ke 205 Mbps tanpa bridge mode, head unit mobil lebih lega, dan seluruh langkah terdokumentasi di logbook publik.",
-      ],
-      en: [
-        "Home throughput jumped from ~125 to 205 Mbps without bridge mode, the car unit runs cleaner, and key lessons live in the public logbook.",
-      ],
-    },
-    humanVsAi: {
-      human: {
-        id: "Menyambungkan perangkat langsung ke jaringan, menetapkan syarat aman keluarga (Shopee tidak boleh error), dan menyiapkan rollback.",
-        en: "Hooked up hardware directly, enforced household safety rules (apps stay unbroken), and kept rollback scripts ready.",
-      },
-      ai: {
-        id: "Partner diagnosa Double NAT/DNS, membantu merapikan script kontrol Android T3, dan menyusun runbook jaringan.",
-        en: "Partnered on Double NAT/DNS diagnostics, Android T3 control scripts, and clean network runbooks.",
-      },
-    },
-    contextNote: {
-      label: {
-        id: "MINDSET NOTE",
-        en: "MINDSET NOTE",
-      },
-      body: {
-        id: [
-          "Dari ngoprek CVT motor, USB panel mobil, sampai ",
-          { anchor: "Docker" },
-          " dan ",
-          { anchor: "Next.js" },
-          "—polanya selalu sama: pegang barangnya, cek batasnya, pahami lewat praktik.",
-        ],
-        en: [
-          "From tuning CVT parts and car wiring to ",
-          { anchor: "Docker" },
-          " and ",
-          { anchor: "Next.js" },
-          "—the learning loop is identical: inspect the real thing, test limits, ship the fix.",
-        ],
-      },
-    },
-    diagramKey: "field-tinkering",
-    liveUrl: "https://5leepy.github.io",
   },
 ];
 

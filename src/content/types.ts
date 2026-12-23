@@ -6,13 +6,16 @@ export type LocalizedText = Record<Locale, string>;
 
 export type LocalizedRichText = Record<Locale, readonly RichSegment[]>;
 
+export type ProjectDomain = "infra" | "web" | "automation";
+
 export type CaseStudySlug =
   | "thinkbox"
-  | "antricas"
+  | "alhijaz"
+  | "field-tinkering"
   | "papafadhel"
+  | "antricas"
   | "muara"
-  | "printing-ops"
-  | "field-tinkering";
+  | "printing-ops";
 
 export interface CaseStudyMetric {
   value: number;
@@ -24,6 +27,7 @@ export interface CaseStudyMetric {
 export interface CaseStudy {
   slug: CaseStudySlug;
   index: string;
+  domains: readonly ProjectDomain[];
   category: LocalizedText;
   title: LocalizedText;
   summary: LocalizedRichText;
@@ -33,24 +37,29 @@ export interface CaseStudy {
   constraints: readonly LocalizedRichText[];
   workflow: readonly LocalizedRichText[];
   outcome: LocalizedRichText;
-  humanVsAi: {
-    human: LocalizedText;
-    ai: LocalizedText;
-  };
-  contextNote: {
-    label: LocalizedText;
-    body: LocalizedRichText;
+  behindTheWork: {
+    myRole: LocalizedText;
+    tradeOff: LocalizedText;
   };
   diagramKey: CaseStudySlug;
   liveUrl?: string;
+  liveLinkKind?: "demo" | "case-study";
   repoUrl?: string;
+}
+
+export interface CapabilityItem {
+  id: ProjectDomain;
+  title: LocalizedText;
+  summary: LocalizedRichText;
+  stackAnchors: readonly string[];
+  fieldProof: LocalizedText;
 }
 
 export interface TrajectoryStep {
   period: string;
   role: LocalizedText;
   org: string;
-  aiTakeaway: LocalizedText;
+  realImpact: LocalizedText;
 }
 
 export interface CertificationItem {
@@ -79,11 +88,12 @@ export interface AiTabItem {
 
 export interface SiteCopy {
   nav: {
+    availability: LocalizedText;
     contextMode: LocalizedText;
     contextModeShort: LocalizedText;
     contextModeHint: LocalizedText;
     railSections: readonly {
-      id: "who-am-i" | "ai-craft" | "work" | "ecosystem";
+      id: "capabilities" | "work" | "experience" | "ecosystem";
       num: string;
       label: LocalizedText;
     }[];
@@ -114,42 +124,23 @@ export interface SiteCopy {
     contextHint: LocalizedRichText;
     portraitCaption: LocalizedText;
     portraitAlt: LocalizedText;
-    contextNote: {
-      label: LocalizedText;
-      body: LocalizedRichText;
-    };
   };
-  whoAmI: {
+  capabilities: {
     eyebrow: LocalizedText;
     title: LocalizedText;
-    intro: LocalizedRichText;
-    steps: readonly {
-      num: string;
-      title: LocalizedText;
-      body: LocalizedRichText;
-    }[];
-    trajectoryLabel: LocalizedText;
-    trajectoryAiLabel: LocalizedText;
-    trajectory: readonly TrajectoryStep[];
-    certificationsLabel: LocalizedText;
-    certifications: readonly CertificationItem[];
-    aiEyebrow: LocalizedText;
-    aiTitle: LocalizedText;
-    aiTabsLabel: LocalizedText;
-    aiTabs: readonly AiTabItem[];
-    reflectionLabel: LocalizedText;
-    reflection: LocalizedRichText;
-    contextNote: {
-      label: LocalizedText;
-      body: LocalizedRichText;
-    };
+    proofLabel: LocalizedText;
+    items: readonly CapabilityItem[];
   };
   work: {
     eyebrow: LocalizedText;
     title: LocalizedText;
     intro: LocalizedRichText;
-    humanLabel: LocalizedText;
-    aiRoleLabel: LocalizedText;
+    filters: readonly {
+      id: "all" | ProjectDomain;
+      label: LocalizedText;
+    }[];
+    myRoleLabel: LocalizedText;
+    tradeOffLabel: LocalizedText;
     openCaseStudy: LocalizedText;
     moreExperimentsLabel: LocalizedText;
     moreExperimentsLinks: readonly {
@@ -163,15 +154,27 @@ export interface SiteCopy {
       constraints: LocalizedText;
       workflow: LocalizedText;
       outcome: LocalizedText;
-      humanVsAi: LocalizedText;
+      behindTheWork: LocalizedText;
       liveLink: LocalizedText;
+      caseStudyLink: LocalizedText;
       repoLink: LocalizedText;
       close: LocalizedText;
     };
-    contextNote: {
-      label: LocalizedText;
-      body: LocalizedRichText;
-    };
+  };
+  whoAmI: {
+    eyebrow: LocalizedText;
+    title: LocalizedText;
+    intro: LocalizedRichText;
+    trajectoryLabel: LocalizedText;
+    trajectoryImpactLabel: LocalizedText;
+    trajectory: readonly TrajectoryStep[];
+    certificationsLabel: LocalizedText;
+    certifications: readonly CertificationItem[];
+    aiEyebrow: LocalizedText;
+    aiTitle: LocalizedText;
+    aiTabs: readonly AiTabItem[];
+    reflectionLabel: LocalizedText;
+    reflection: LocalizedRichText;
   };
   ecosystem: {
     eyebrow: LocalizedText;
@@ -196,9 +199,5 @@ export interface SiteCopy {
       linksHubCta: LocalizedText;
     };
     footerNote: LocalizedText;
-    contextNote: {
-      label: LocalizedText;
-      body: LocalizedRichText;
-    };
   };
 }

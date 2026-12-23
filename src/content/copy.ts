@@ -2,22 +2,26 @@ import type { SiteCopy } from "@/content/types";
 
 export const SITE_COPY: SiteCopy = {
   nav: {
+    availability: {
+      id: "Terbuka untuk diskusi peran & proyek",
+      en: "Available for select roles & projects",
+    },
     contextMode: {
       id: "Context Mode",
       en: "Context Mode",
     },
     contextModeShort: {
-      id: "X-Ray",
-      en: "X-Ray",
+      id: "Context",
+      en: "Context",
     },
     contextModeHint: {
-      id: "Buka catatan Human vs AI & jalur belajar",
-      en: "Reveal Human vs AI & trajectory notes",
+      id: "Ringkas ⇄ Di Balik Layar",
+      en: "Summary ⇄ Behind the Work",
     },
     railSections: [
-      { id: "who-am-i", num: "01", label: { id: "Who Am I", en: "Who Am I" } },
-      { id: "ai-craft", num: "02", label: { id: "How I Use AI", en: "How I Use AI" } },
-      { id: "work", num: "03", label: { id: "Systems", en: "Systems" } },
+      { id: "capabilities", num: "01", label: { id: "What I Do", en: "What I Do" } },
+      { id: "work", num: "02", label: { id: "Selected Work", en: "Selected Work" } },
+      { id: "experience", num: "03", label: { id: "Experience", en: "Experience" } },
       { id: "ecosystem", num: "04", label: { id: "Elsewhere", en: "Elsewhere" } },
     ],
     linksHub: {
@@ -50,7 +54,7 @@ export const SITE_COPY: SiteCopy = {
     },
     projectsGroup: {
       id: "Sistem & Karya",
-      en: "Systems & Builds",
+      en: "Selected Work",
     },
     actionsGroup: {
       id: "Aksi",
@@ -75,41 +79,45 @@ export const SITE_COPY: SiteCopy = {
   },
   hero: {
     eyebrow: {
-      id: "Surabaya, ID · IT Systems, Automation & AI-Native Builder",
-      en: "Surabaya, ID · IT Systems, Automation & AI-Native Builder",
+      id: "Surabaya, ID · IT Systems, Web & Automation",
+      en: "Surabaya, ID · IT Systems, Web & Automation",
     },
     headline: {
       id: [
-        "Membangun sistem yang beneran kepakai—dari friksi lapangan, ",
-        { anchor: "homelab" },
-        " 24/7, sampai ",
-        { anchor: "AI workflow." },
+        "Beresin masalah operasional nyata—dari ",
+        { anchor: "IT infra" },
+        " & ",
+        { anchor: "web app" },
+        ", sampai ",
+        { anchor: "automation." },
       ],
       en: [
-        "Building systems that actually get used—from field friction and a 24/7 ",
-        { anchor: "homelab" },
-        " to pragmatic ",
-        { anchor: "AI workflows." },
+        "Solving real operational problems—across ",
+        { anchor: "IT infra" },
+        ", ",
+        { anchor: "web apps" },
+        ", and practical ",
+        { anchor: "automation." },
       ],
     },
     subcopy: {
       id: [
-        "Bukan jalur akademis yang rapi. Aku terbiasa kerja di persimpangan operasional lapangan, infrastruktur ",
-        { anchor: "self-hosted" },
-        ", dan pengembangan ",
-        { anchor: "software" },
-        " bareng ",
-        { anchor: "AI agent" },
-        "—dengan fokus pada biaya masuk akal dan hasil yang stabil.",
+        "Berangkat dari kerja lapangan jaringan, CCTV, dan operasional harian. Aku membangun sistem yang masuk akal secara biaya, stabil di ",
+        { anchor: "Linux" },
+        "/",
+        { anchor: "Docker" },
+        " maupun browser, dan memanfaatkan ",
+        { anchor: "AI" },
+        " secara pragmatis saat memang mempercepat kerja.",
       ],
       en: [
-        "Not a tidy academic path. I work at the intersection of field operations, ",
-        { anchor: "self-hosted" },
-        " infrastructure, and ",
-        { anchor: "AI agent" },
-        "-assisted ",
-        { anchor: "software" },
-        "—always optimizing for realistic cost and tools people actually use.",
+        "Grounded in hands-on field work across networking, CCTV, and daily operations. I build cost-sensible systems that hold up on ",
+        { anchor: "Linux" },
+        "/",
+        { anchor: "Docker" },
+        " and in the browser—using ",
+        { anchor: "AI" },
+        " pragmatically where it genuinely speeds things up.",
       ],
     },
     primaryCta: {
@@ -134,16 +142,16 @@ export const SITE_COPY: SiteCopy = {
       id: [
         "Tekan ",
         { anchor: "C" },
-        " atau nyalakan ",
+        " untuk nyalakan ",
         { anchor: "Context Mode" },
-        " untuk buka X-Ray pembagian kerja Human vs AI.",
+        " (Ringkas ⇄ Di Balik Layar).",
       ],
       en: [
         "Press ",
         { anchor: "C" },
-        " or flip ",
+        " to toggle ",
         { anchor: "Context Mode" },
-        " to open the Human vs AI X-Ray layer.",
+        " (Summary ⇄ Behind the Work).",
       ],
     },
     portraitCaption: {
@@ -151,533 +159,168 @@ export const SITE_COPY: SiteCopy = {
       en: "Nadir Nahdi · Surabaya · @5leepy",
     },
     portraitAlt: {
-      id: "Potret Nadir Nahdi, IT Systems, Automation & AI-Native Builder di Surabaya",
-      en: "Portrait of Nadir Nahdi, IT Systems, Automation & AI-Native Builder in Surabaya",
-    },
-    contextNote: {
-      label: {
-        id: "HOW THIS SITE IS BUILT",
-        en: "HOW THIS SITE IS BUILT",
-      },
-      body: {
-        id: [
-          "Dibangun bareng ",
-          { anchor: "Antigravity" },
-          " sebagai halaman statis ",
-          { anchor: "zero-backend" },
-          " (Next.js SSG + ",
-          { anchor: "@base-ui/react" },
-          " + ",
-          { anchor: "motion" },
-          "). Ada test guardrail otomatis buat blokir bahasa klise, IP internal, dan nomor pribadi sebelum build lewat.",
-        ],
-        en: [
-          "Built with ",
-          { anchor: "Antigravity" },
-          " as a ",
-          { anchor: "zero-backend" },
-          " static site (Next.js SSG + ",
-          { anchor: "@base-ui/react" },
-          " + ",
-          { anchor: "motion" },
-          "). Automated guardrail tests block cliché copy, internal IPs, and private phone numbers on every build.",
-        ],
-      },
+      id: "Potret Nadir Nahdi, praktisi IT Systems, Web & Automation di Surabaya",
+      en: "Portrait of Nadir Nahdi, IT Systems, Web & Automation Builder in Surabaya",
     },
   },
-  whoAmI: {
+  capabilities: {
     eyebrow: {
-      id: "Who Am I",
-      en: "Who Am I",
+      id: "What I Do",
+      en: "What I Do",
     },
     title: {
-      id: "Dari Tidak Tahu → Tahu",
-      en: "From Not Knowing to Shipping",
+      id: "Tiga Hal yang Biasa Aku Tangani",
+      en: "Three Areas I Work Across",
     },
-    intro: {
-      id: [
-        "Aku nggak harus paham seluruh teori dulu sebelum mulai. Hampir semua proyekku lahir dari masalah nyata di depan mata—dibongkar, diuji ",
-        { anchor: "constraint" },
-        "-nya, lalu dirapikan sampai benar-benar jalan.",
-      ],
-      en: [
-        "I rarely wait to master all the theory before starting. Most of my projects begin with a real operational snag—inspect the ",
-        { anchor: "constraints" },
-        " first, test hands-on, and keep refining until it survives real use.",
-      ],
+    proofLabel: {
+      id: "Bukti Lapangan",
+      en: "Field Proof",
     },
-    steps: [
+    items: [
       {
-        num: "01",
+        id: "infra",
         title: {
-          id: "Friksi Lapangan",
-          en: "Real Friction",
+          id: "IT Infrastructure & Field Ops",
+          en: "IT Infrastructure & Field Ops",
         },
-        body: {
+        summary: {
           id: [
-            "Mulai dari kerjaan berantakan yang kerasa langsung—antrean armada ",
-            { anchor: "EV" },
-            ", stok percetakan, atau jadwal komunitas.",
+            "Desain, instalasi, dan troubleshooting jaringan ",
+            { anchor: "Ubiquiti" },
+            "/WiFi, CCTV ",
+            { anchor: "Hikvision" },
+            ", server ",
+            { anchor: "Linux" },
+            "/",
+            { anchor: "Docker" },
+            ", sampai SOP perangkat kantor.",
           ],
           en: [
-            "Start from messy daily work—",
-            { anchor: "EV" },
-            " fleet queues, print-shop stock tracking, or community match rotations.",
+            "Designing, installing, and troubleshooting ",
+            { anchor: "Ubiquiti" },
+            "/WiFi networks, ",
+            { anchor: "Hikvision" },
+            " CCTV, ",
+            { anchor: "Linux" },
+            "/",
+            { anchor: "Docker" },
+            " servers, and office hardware SOPs.",
           ],
+        },
+        stackAnchors: ["Ubiquiti", "CCTV", "Debian", "Docker", "Tailscale"],
+        fieldProof: {
+          id: "4 tahun Field Technician on-site + server ThinkPad 24/7 (20+ container) & optimasi router 125 → 205 Mbps.",
+          en: "4 years on-site Field Technician + 24/7 ThinkPad server (20+ containers) & 125 → 205 Mbps router tuning.",
         },
       },
       {
-        num: "02",
+        id: "web",
         title: {
-          id: "Cek Constraint",
-          en: "Map Constraints",
+          id: "Web & Internal Apps",
+          en: "Web & Internal Apps",
         },
-        body: {
+        summary: {
           id: [
-            "Sebelum ngoding, cek batas nyata: RAM perangkat, biaya ",
-            { anchor: "token" },
-            ", aturan jaringan, sampai kebiasaan user.",
+            "Membangun website bisnis, dashboard operasional, dan ",
+            { anchor: "PWA" },
+            " mobile-first dengan ",
+            { anchor: "Next.js" },
+            ", ",
+            { anchor: "TypeScript" },
+            ", serta database ",
+            { anchor: "Postgres" },
+            ".",
           ],
           en: [
-            "Check hard limits before writing code: available RAM, ",
-            { anchor: "token" },
-            " cost, network rules, and human habits.",
+            "Building business sites, internal dashboards, and mobile-first ",
+            { anchor: "PWA" },
+            "s with ",
+            { anchor: "Next.js" },
+            ", ",
+            { anchor: "TypeScript" },
+            ", and ",
+            { anchor: "Postgres" },
+            ".",
           ],
+        },
+        stackAnchors: ["Next.js", "TypeScript", "PWA", "Supabase", "Drizzle"],
+        fieldProof: {
+          id: "PAPAFADHEL Padel (live), AntriCas EV Queue PWA, Muara MUA Suite, plus situs klien & proposal B2B.",
+          en: "PAPAFADHEL Padel (live), AntriCas EV Queue PWA, Muara MUA Suite, plus client sites & B2B microsites.",
         },
       },
       {
-        num: "03",
+        id: "automation",
         title: {
-          id: "Sparring Kritis bareng AI",
-          en: "Critical AI Sparring",
+          id: "Automation & Practical AI",
+          en: "Automation & Practical AI",
         },
-        body: {
+        summary: {
           id: [
-            "Selalu mulai ",
-            { anchor: "read-only" },
-            ". Ajak AI debat asumsi, uji silang antar model, dan pangkas ",
-            { anchor: "AI slop" },
-            " lebih awal.",
-          ],
-          en: [
-            "Start ",
-            { anchor: "read-only" },
-            ". Use AI to challenge assumptions, cross-check across models, and cut ",
-            { anchor: "AI slop" },
-            " early.",
-          ],
-        },
-      },
-      {
-        num: "04",
-        title: {
-          id: "Jalan & Kepakai",
-          en: "Ship & Iterate",
-        },
-        body: {
-          id: [
-            "Bangun versi paling ramping, tes di lingkungan asli, lalu perbaiki berdasarkan friksi beneran di lapangan.",
-          ],
-          en: [
-            "Ship the leanest working version, test in the real environment, and iterate only on friction that actually shows up.",
-          ],
-        },
-      },
-    ],
-    trajectoryLabel: {
-      id: "Jalur Lintas-Bidang",
-      en: "The Unconventional Path",
-    },
-    trajectoryAiLabel: {
-      id: "Bekal di AI Workflow",
-      en: "AI Workflow Edge",
-    },
-    trajectory: [
-      {
-        period: "2022–Now",
-        role: {
-          id: "Technical Project Lead & AI Builder",
-          en: "Technical Project Lead & AI Builder",
-        },
-        org: "Nahdi Technology Solutions",
-        aiTakeaway: {
-          id: "Menggabungkan konsultasi klien, arsitektur sistem, dan eksekusi bareng AI agent—mulai dari audit read-only sampai deploy terukur.",
-          en: "Combines client discovery, system architecture, and AI-agent execution—from read-only audits to disciplined shipping.",
-        },
-      },
-      {
-        period: "2021–2025",
-        role: {
-          id: "Field Technician (Ubiquiti, CCTV & WiFi)",
-          en: "Field Technician (Ubiquiti, CCTV & WiFi)",
-        },
-        org: "PT Saudara Utama Solusindo",
-        aiTakeaway: {
-          id: "Refleks selalu cek constraint fisik, jaringan, dan kondisi lapangan dulu sebelum percaya asumsi manis dari AI.",
-          en: "Trained the reflex to inspect physical, network, and site constraints before trusting clean AI assumptions.",
-        },
-      },
-      {
-        period: "2018–2019",
-        role: {
-          id: "Certified Drone Operator",
-          en: "Certified Drone Operator",
-        },
-        org: "PT Brantas Abipraya (Persero)",
-        aiTakeaway: {
-          id: "Disiplin checklist dan rollback: sama seperti terbang, jangan langsung lepas landas eksekusi AI sebelum batas aman terkunci.",
-          en: "Pre-flight discipline and rollback mindset—never let an AI agent run mutations without clear safety bounds.",
-        },
-      },
-      {
-        period: "2014–2015",
-        role: {
-          id: "Sales Executive",
-          en: "Sales Executive",
-        },
-        org: "PT Liek Motor Toyota",
-        aiTakeaway: {
-          id: "Terbiasa dengerin masalah nyata orang non-teknis—bantu nerjemahin keluhan harian jadi konteks yang tajam buat AI.",
-          en: "Habit of listening to non-technical people—turning messy complaints into sharp real-world context for AI.",
-        },
-      },
-      {
-        period: "2011–2014",
-        role: {
-          id: "Wedding Photographer",
-          en: "Wedding Photographer",
-        },
-        org: "Happy Wedding Service",
-        aiTakeaway: {
-          id: "Melatih mata visual dan kepekaan UX: gampang mengenali hasil yang kaku atau terasa 'AI slop' dan langsung memangkasnya.",
-          en: "Built an eye for framing and restraint—fast to spot stiff layouts or 'AI slop' and cut them early.",
-        },
-      },
-    ],
-    certificationsLabel: {
-      id: "Sertifikasi Terpilih",
-      en: "Selected Certifications",
-    },
-    certifications: [
-      {
-        name: "Prompt Design in Vertex AI",
-        issuer: "Google Cloud",
-      },
-      {
-        name: "Build a Smart Cloud App with Vibe Coding & MCP",
-        issuer: "Google Cloud",
-      },
-      {
-        name: "Google Cloud Compute Skill Badge",
-        issuer: "Google Cloud",
-      },
-      {
-        name: "Geolocation Drone Aerial Video (Litchi)",
-        issuer: "Field Aerial Ops",
-      },
-    ],
-    aiEyebrow: {
-      id: "How I Use AI",
-      en: "How I Use AI",
-    },
-    aiTitle: {
-      id: "Bukan Mantra Prompt. Cara Kerja.",
-      en: "Not Prompt Tricks. Actual Workflow.",
-    },
-    aiTabsLabel: {
-      id: "Cara Nyata Menggunakan AI",
-      en: "How I Actually Use AI",
-    },
-    aiTabs: [
-      {
-        id: "context-over-prompt",
-        label: {
-          id: "Context > Prompt",
-          en: "Context > Prompt",
-        },
-        headline: {
-          id: [
-            "Berhenti koleksi template ",
-            { anchor: "prompt" },
-            " kaku. Kasih konteks dunia nyata.",
-          ],
-          en: [
-            "Stop hoarding rigid ",
-            { anchor: "prompt" },
-            " templates. Feed real-world context.",
-          ],
-        },
-        description: {
-          id: [
-            "Kualitas jawaban AI jauh lebih ditentukan oleh cerita situasi dan batasan rumah/kantor kita, bukan kalimat mantra panjang.",
-          ],
-          en: [
-            "AI output quality depends far more on real situational constraints than clever incantations copied from social media.",
-          ],
-        },
-        leftCard: {
-          badge: {
-            id: "Template Kaku",
-            en: "Rigid Template",
-          },
-          title: {
-            id: "Dikte langkah A–Z",
-            en: "Dictating every step",
-          },
-          code: {
-            id: `"Act as a senior network engineer with 20 years experience.\nBlock all ad and tracker lists aggressively.\nGive me 15 strict rules for DNS filtering."`,
-            en: `"Act as a senior network engineer with 20 years experience.\nBlock all ad and tracker lists aggressively.\nGive me 15 strict rules for DNS filtering."`,
-          },
-          note: {
-            id: "Hasilnya bersih secara teori, tapi rawan bikin aplikasi belanja dan layanan harian di rumah ikut error.",
-            en: "Clean on paper, but breaks everyday shopping apps and home services in practice.",
-          },
-        },
-        rightCard: {
-          badge: {
-            id: "Konteks Nyata",
-            en: "Real Context",
-          },
-          title: {
-            id: "Kondisi asli di rumah",
-            en: "Actual household constraint",
-          },
-          code: {
-            id: `"Mau pasang AdGuard Home buat Wi-Fi rumah.\nBatasannya simpel:\nkalo shopee error bisa ngamuk istriku."`,
-            en: `"Setting up AdGuard Home for our home Wi-Fi.\nOne hard rule:\nif Shopee breaks, my wife gets mad."`,
-          },
-          note: {
-            id: "AI langsung paham trade-off nyata: whitelist domain penting dulu, baru blokir tracker secara bertahap.",
-            en: "Immediately steers the setup toward safe blocklists and allowlisting essential domains first.",
-          },
-        },
-      },
-      {
-        id: "agent-guardrails",
-        label: {
-          id: "Agent Skills & Guardrails",
-          en: "Agent Skills & Guardrails",
-        },
-        headline: {
-          id: [
-            "Ikat ",
-            { anchor: "AI agent" },
-            " dengan aturan jelas—bukan autopilot.",
-          ],
-          en: [
-            "Bind ",
-            { anchor: "AI agents" },
-            " with clear rules—never run on autopilot.",
-          ],
-        },
-        description: {
-          id: [
-            "Di proyek aktif seperti ",
-            { anchor: "muara-v2" },
-            " dan ",
-            { anchor: "thinkbox" },
-            ", aku memisahkan mode diskusi ",
-            { anchor: "read-only" },
-            " dari eksekusi, plus file kontrak ",
-            { anchor: "AGENTS.md" },
-            " dan custom skill.",
-          ],
-          en: [
-            "In active repos like ",
-            { anchor: "muara-v2" },
-            " and ",
-            { anchor: "thinkbox" },
-            ", I separate ",
-            { anchor: "read-only" },
-            " discussion from edits using ",
-            { anchor: "AGENTS.md" },
-            " contracts and custom skills.",
-          ],
-        },
-        leftCard: {
-          badge: {
-            id: "AGENTS.md · muara-v2",
-            en: "AGENTS.md · muara-v2",
-          },
-          title: {
-            id: "Batas modul di-enforce CI",
-            en: "CI-enforced module boundaries",
-          },
-          code: {
-            id: `# Level-0 AI Agent Protocol (RFC 2119)\n- MUST stay read-only when asked to audit\n- MUST NOT cross worker boundaries\n- Verified via verify-worker-boundaries.mjs`,
-            en: `# Level-0 AI Agent Protocol (RFC 2119)\n- MUST stay read-only when asked to audit\n- MUST NOT cross worker boundaries\n- Verified via verify-worker-boundaries.mjs`,
-          },
-          note: {
-            id: "Bukan sekadar dokumentasi manusia—aturan yang mencegah agent melebar dan ngerusak modul lain.",
-            en: "Not passive docs—machine-checked guardrails that keep agents from drifting across modules.",
-          },
-        },
-        rightCard: {
-          badge: {
-            id: "SKILL.md · thinkbox-deploy",
-            en: "SKILL.md · thinkbox-deploy",
-          },
-          title: {
-            id: "SOP deploy homelab berulang",
-            en: "Repeatable homelab deploy SOP",
-          },
-          code: {
-            id: `1. Attach stack to external media-network\n2. Register internal HTTP health monitor\n3. Reload reverse proxy safely & verify logs\n4. Keep zero public LAN secrets in git`,
-            en: `1. Attach stack to external media-network\n2. Register internal HTTP health monitor\n3. Reload reverse proxy safely & verify logs\n4. Keep zero public LAN secrets in git`,
-          },
-          note: {
-            id: "Satu skill ringkas membuat agent paham standar server 24/7 tanpa perlu ngulang instruksi dari nol.",
-            en: "A focused skill lets the agent follow server standards every time without repeating instructions.",
-          },
-        },
-      },
-      {
-        id: "when-not-to-use-ai",
-        label: {
-          id: "Kapan Tidak Pakai AI",
-          en: "When NOT to Use AI",
-        },
-        headline: {
-          id: [
-            "Tahu kapan sengaja ",
+            "Merangkai alur kerja ",
+            { anchor: "n8n" },
+            ", bot ",
+            { anchor: "GoWA" },
+            " WhatsApp, pipeline katalog ",
+            { anchor: "AI" },
+            ", dan solusi deterministik saat ",
             { anchor: "tanpa LLM" },
-            " justru lebih menang.",
+            " justru lebih akurat.",
           ],
           en: [
-            "Knowing when going ",
+            "Connecting ",
+            { anchor: "n8n" },
+            " workflows, ",
+            { anchor: "GoWA" },
+            " WhatsApp bots, ",
+            { anchor: "AI" },
+            " catalog pipelines, and deterministic parsers when ",
             { anchor: "zero-LLM" },
-            " is the smarter engineering call.",
+            " wins.",
           ],
         },
-        description: {
-          id: [
-            "Kalau input bisa distandarkan dan kesalahan nggak boleh terjadi, parser deterministik jauh lebih cepat, murah, dan tenang dirawat.",
-          ],
-          en: [
-            "When input can be standardized and mistakes are costly, deterministic parsers are faster, cheaper, and calmer to maintain.",
-          ],
-        },
-        leftCard: {
-          badge: {
-            id: "Pakai LLM (Cocok)",
-            en: "Use LLM (Right Fit)",
-          },
-          title: {
-            id: "Tugas ambigu & eksploratif",
-            en: "Ambiguous, exploratory work",
-          },
-          code: {
-            id: `• Riset regulasi & bandingkan arsitektur\n• Edit gambar katalog via Gemini + n8n\n• Diskusi bug & review edge case kode\n• Rangkuman log & dokumentasi teknis`,
-            en: `• Regulatory research & architecture trade-offs\n• Product image edits via Gemini + n8n\n• Debugging & code edge-case reviews\n• Log summaries & technical documentation`,
-          },
-          note: {
-            id: "Di sini AI menghemat waktu besar dan membuka sudut pandang yang belum kepikiran.",
-            en: "Here AI saves real hours and surfaces blind spots quickly.",
-          },
-        },
-        rightCard: {
-          badge: {
-            id: "Tanpa AI (Sengaja)",
-            en: "No AI (Deliberate)",
-          },
-          title: {
-            id: "Stok percetakan via GoWA",
-            en: "Print-shop stock via GoWA",
-          },
-          code: {
-            id: `Input WA: "PAKAI KERTAS-A 5"\nParser: Regex + DB transaction\nToken cost: 0 | Halusinasi: 0%\nAlert: Otomatis WA saat stok minimum`,
-            en: `WA Input: "USE PAPER-A 5"\nParser: Regex + DB transaction\nToken cost: 0 | Hallucination: 0%\nAlert: Instant WA on low stock`,
-          },
-          note: {
-            id: "Untuk operator lantai produksi, kepastian 100% dan nol biaya token jauh lebih berharga daripada chatbot pintar.",
-            en: "For shop-floor operators, 100% predictability and zero token bills beat a chatty bot.",
-          },
+        stackAnchors: ["n8n", "GoWA", "Gemini API", "Google Drive", "Agents"],
+        fieldProof: {
+          id: "154+ visual katalog Al Hijaz Carpet, stok percetakan 0-token WA, dan bot kontrol server homelab.",
+          en: "154+ Al Hijaz Carpet catalog visuals, zero-token print-shop WA stock tracker, and homelab ops bot.",
         },
       },
     ],
-    reflectionLabel: {
-      id: "Catatan Jujur",
-      en: "Honest Note",
-    },
-    reflection: {
-      id: [
-        "Sisi yang masih terus kulatih itu bukan nambah eksperimen baru—tapi ngerem cabang paralel dan lebih disiplin memilih ",
-        { anchor: "mana masalah yang layak dibangun" },
-        ", bukan sekadar bisa dibangun. Di luar kode, aku juga berani mem-pause ide setelah riset lapangan bilang trade-off-nya nggak masuk akal.",
-      ],
-      en: [
-        "The muscle I am still actively training is not starting more experiments—it is curbing parallel branches and getting sharper at choosing ",
-        { anchor: "what is worth building" },
-        ", not just what can be built. I am happy to pause an idea once field research shows the trade-offs do not hold up.",
-      ],
-    },
-    contextNote: {
-      label: {
-        id: "UI & VOICE DECISION",
-        en: "UI & VOICE DECISION",
-      },
-      body: {
-        id: [
-          "Tiga tab di atas dipilih daripada bento grid ramai supaya fokus baca tetap tenang. Dibangun dengan ",
-          { anchor: "@base-ui/react" },
-          " Tabs unstyled + indikator ",
-          { anchor: "layoutId" },
-          " dari ",
-          { anchor: "motion" },
-          ", dengan konten asli dari catatan Obsidian dan logbook ",
-          { anchor: "5leepy.github.io" },
-          ".",
-        ],
-        en: [
-          "A 3-tab switcher replaces a noisy bento grid so reading stays calm. Built on unstyled ",
-          { anchor: "@base-ui/react" },
-          " Tabs + a ",
-          { anchor: "motion" },
-          " ",
-          { anchor: "layoutId" },
-          " indicator, sourced directly from my Obsidian notes and ",
-          { anchor: "5leepy.github.io" },
-          " logbook.",
-        ],
-      },
-    },
   },
   work: {
     eyebrow: {
-      id: "Selected Systems & Builds",
-      en: "Selected Systems & Builds",
+      id: "Selected Work",
+      en: "Selected Work",
     },
     title: {
-      id: "Enam Masalah Nyata yang Pernah Dipecahkan",
-      en: "Six Real Systems & Field Builds",
+      id: "Tujuh Sistem & Proyek Nyata",
+      en: "Seven Real Systems & Client Builds",
     },
     intro: {
       id: [
-        "Bukan proyek dummy tutorial. Klik salah satu item untuk buka studi kasus lengkapnya—lengkap dengan ",
-        { anchor: "constraint" },
-        ", alur sistem, dan keputusan ",
-        { anchor: "AI workflow" },
-        ".",
+        "Filter sesuai kebutuhanmu—sebagian punya repo publik, sebagian proyek klien tanpa source code publik tapi terdokumentasi rapi di studi kasus.",
       ],
       en: [
-        "No tutorial clones. Click any system to open the full case study—covering real ",
-        { anchor: "constraints" },
-        ", system flow, and ",
-        { anchor: "AI workflow" },
-        " trade-offs.",
+        "Filter by focus area—some ship with public repos, others are B2B or operational builds documented as case studies without exposing private code.",
       ],
     },
+    filters: [
+      { id: "all", label: { id: "Semua", en: "All" } },
+      { id: "infra", label: { id: "IT & Infra", en: "IT & Infra" } },
+      { id: "web", label: { id: "Web Apps", en: "Web Apps" } },
+      { id: "automation", label: { id: "Automation", en: "Automation" } },
+    ],
+    myRoleLabel: {
+      id: "Peranku",
+      en: "My Role",
+    },
+    tradeOffLabel: {
+      id: "Keputusan Kunci",
+      en: "Key Trade-off",
+    },
     openCaseStudy: {
-      id: "Buka studi kasus",
-      en: "Read case study",
-    },
-    humanLabel: {
-      id: "Human Decision",
-      en: "Human Decision",
-    },
-    aiRoleLabel: {
-      id: "AI / Agent Role",
-      en: "AI / Agent Role",
+      id: "Detail",
+      en: "Details",
     },
     moreExperimentsLabel: {
       id: "Eksperimen lain di GitHub:",
@@ -687,7 +330,7 @@ export const SITE_COPY: SiteCopy = {
       {
         name: "ANOMALI v2",
         desc: {
-          id: "News reader PWA anti-algoritma",
+          id: "News reader PWA berbasis topik",
           en: "Topic-focused PWA news reader",
         },
         url: "https://anomali-gray.vercel.app",
@@ -729,12 +372,12 @@ export const SITE_COPY: SiteCopy = {
         en: "Real Constraints",
       },
       workflow: {
-        id: "Alur Sistem & AI",
-        en: "System & AI Workflow",
+        id: "Solusi & Alur Kerja",
+        en: "Solution & Workflow",
       },
-      humanVsAi: {
-        id: "Pembagian Kerja: Human vs AI",
-        en: "Division of Work: Human vs AI",
+      behindTheWork: {
+        id: "Peran & Keputusan Kunci",
+        en: "Role & Key Trade-off",
       },
       outcome: {
         id: "Hasil",
@@ -743,6 +386,10 @@ export const SITE_COPY: SiteCopy = {
       liveLink: {
         id: "Buka Live Demo",
         en: "Open Live Demo",
+      },
+      caseStudyLink: {
+        id: "Baca Studi Kasus Lengkap",
+        en: "Read Full Case Study",
       },
       repoLink: {
         id: "Lihat Repo GitHub",
@@ -753,32 +400,347 @@ export const SITE_COPY: SiteCopy = {
         en: "Close",
       },
     },
-    contextNote: {
-      label: {
-        id: "PRIVACY & CURATION",
-        en: "PRIVACY & CURATION",
+  },
+  whoAmI: {
+    eyebrow: {
+      id: "Experience & Approach",
+      en: "Experience & Approach",
+    },
+    title: {
+      id: "Jalur Kerja Nyata & Cara Memakai AI",
+      en: "Field Experience & Practical Approach",
+    },
+    intro: {
+      id: [
+        "Bukan jalur akademis yang lurus—campuran kerja lapangan, infrastruktur IT, komunikasi klien, dan software. Ini yang bikin aku terbiasa mengecek ",
+        { anchor: "constraint" },
+        " asli dulu sebelum memilih alat atau menulis kode.",
+      ],
+      en: [
+        "Not a straight academic track—a mix of field ops, IT infrastructure, client communication, and software. It trained me to check real ",
+        { anchor: "constraints" },
+        " first before picking tools or writing code.",
+      ],
+    },
+    trajectoryLabel: {
+      id: "Pengalaman Kerja",
+      en: "Work Experience",
+    },
+    trajectoryImpactLabel: {
+      id: "Tanggung Jawab Nyata",
+      en: "On-the-Ground Scope",
+    },
+    trajectory: [
+      {
+        period: "2022–Now",
+        role: {
+          id: "Technical Project Lead",
+          en: "Technical Project Lead",
+        },
+        org: "Nahdi Technology Solutions",
+        realImpact: {
+          id: "Memimpin proyek end-to-end: konsultasi klien, desain jaringan/otomasi, instalasi on-site, sampai handover & dukungan pasca-pasang.",
+          en: "End-to-end delivery from client consultation and network/automation design to on-site installation and handover.",
+        },
       },
-      body: {
-        id: [
-          "Dari 57 repo GitHub + beberapa proyek lokal, cuma 6 sistem lintas domain yang dikurasi di sini. IP internal, kredensial, harga klien, dan nama bisnis sensitif disamarkan; setiap drawer tersinkron dengan query ",
-          { anchor: "?project=" },
-          " biar bisa di-share langsung.",
-        ],
-        en: [
-          "Curated to 6 cross-domain systems from 57 GitHub repos plus local workspaces. Internal IPs, credentials, client pricing, and sensitive names are redacted; every drawer syncs with ",
-          { anchor: "?project=" },
-          " for direct sharing.",
-        ],
+      {
+        period: "2021–2025",
+        role: {
+          id: "Field Technician (Ubiquiti, CCTV & WiFi)",
+          en: "Field Technician (Ubiquiti, CCTV & WiFi)",
+        },
+        org: "PT Saudara Utama Solusindo",
+        realImpact: {
+          id: "Instalasi dan troubleshooting jaringan WiFi Ubiquiti, CCTV, serta perangkat IT di lokasi rumah maupun bisnis area Surabaya.",
+          en: "Installed and troubleshot Ubiquiti WiFi, CCTV, and IT hardware on-site across Surabaya residential and business sites.",
+        },
       },
+      {
+        period: "2018–2019",
+        role: {
+          id: "Certified Drone Operator",
+          en: "Certified Drone Operator",
+        },
+        org: "PT Brantas Abipraya (Persero)",
+        realImpact: {
+          id: "Menjalankan operasi drone bersertifikat dan dokumentasi udara terukur di proyek konstruksi Sulawesi Selatan.",
+          en: "Operated certified aerial mapping and site documentation drones on civil construction projects in South Sulawesi.",
+        },
+      },
+      {
+        period: "2014–2015",
+        role: {
+          id: "Sales Executive",
+          en: "Sales Executive",
+        },
+        org: "PT Liek Motor Toyota",
+        realImpact: {
+          id: "Terbiasa menggali kebutuhan pelanggan non-teknis, presentasi solusi sesuai budget, dan menjaga komunikasi sampai deal selesai.",
+          en: "Built practical habits in client discovery, matching options to budget, and clear follow-through.",
+        },
+      },
+      {
+        period: "2011–2014",
+        role: {
+          id: "Wedding Photographer",
+          en: "Wedding Photographer",
+        },
+        org: "Happy Wedding Service",
+        realImpact: {
+          id: "Mengasah kepekaan visual, komposisi, dan eksekusi cepat di bawah tekanan acara langsung.",
+          en: "Trained visual framing, attention to detail, and calm execution under live-event deadlines.",
+        },
+      },
+    ],
+    certificationsLabel: {
+      id: "Sertifikasi Terpilih",
+      en: "Selected Certifications",
+    },
+    certifications: [
+      {
+        name: "Prompt Design in Vertex AI",
+        issuer: "Google Cloud",
+      },
+      {
+        name: "Build a Smart Cloud App with Vibe Coding & MCP",
+        issuer: "Google Cloud",
+      },
+      {
+        name: "Google Cloud Compute Skill Badge",
+        issuer: "Google Cloud",
+      },
+      {
+        name: "Geolocation Drone Aerial Video (Litchi)",
+        issuer: "Field Aerial Ops",
+      },
+    ],
+    aiEyebrow: {
+      id: "How I Use AI Pragmatically",
+      en: "How I Use AI Pragmatically",
+    },
+    aiTitle: {
+      id: "AI sebagai Multiplier, Bukan Pengganti Logika",
+      en: "AI as a Multiplier, Not Autopilot",
+    },
+    aiTabs: [
+      {
+        id: "context-over-prompt",
+        label: {
+          id: "Context > Prompt",
+          en: "Context > Prompt",
+        },
+        headline: {
+          id: [
+            "Kasih konteks lapangan, bukan template ",
+            { anchor: "prompt" },
+            " kaku.",
+          ],
+          en: [
+            "Give real-world context, not rigid ",
+            { anchor: "prompt" },
+            " scripts.",
+          ],
+        },
+        description: {
+          id: [
+            "Jawaban teknis jauh lebih akurat saat kita ceritakan batasan nyata di rumah/kantor dibanding copas mantra panjang.",
+          ],
+          en: [
+            "Technical output improves drastically when you state real operational limits instead of copy-pasting long prompt templates.",
+          ],
+        },
+        leftCard: {
+          badge: {
+            id: "Template Kaku",
+            en: "Rigid Template",
+          },
+          title: {
+            id: "Dikte aturan buta",
+            en: "Blind rule dictation",
+          },
+          code: {
+            id: `"Act as a senior network engineer.\nBlock all ad & tracker lists aggressively.\nGive me 15 strict DNS rules."`,
+            en: `"Act as a senior network engineer.\nBlock all ad & tracker lists aggressively.\nGive me 15 strict DNS rules."`,
+          },
+          note: {
+            id: "Bersih di atas kertas, tapi rawan bikin aplikasi belanja harian di rumah ikut error.",
+            en: "Clean on paper, yet breaks everyday shopping apps on the home Wi-Fi.",
+          },
+        },
+        rightCard: {
+          badge: {
+            id: "Konteks Nyata",
+            en: "Real Context",
+          },
+          title: {
+            id: "Batasan asli di rumah",
+            en: "Actual household constraint",
+          },
+          code: {
+            id: `"Pasang AdGuard Home buat Wi-Fi rumah.\nBatasannya simpel:\nkalo shopee error bisa ngamuk istriku."`,
+            en: `"Setting up AdGuard Home for home Wi-Fi.\nOne hard constraint:\nif Shopee breaks, my wife gets mad."`,
+          },
+          note: {
+            id: "Langsung mengarah ke allowlist aman dulu, baru blokir tracker bertahap.",
+            en: "Immediately steers toward safe allowlists first before tightening filters.",
+          },
+        },
+      },
+      {
+        id: "agent-guardrails",
+        label: {
+          id: "Guardrails & Read-Only",
+          en: "Guardrails & Read-Only",
+        },
+        headline: {
+          id: [
+            "Diskusi ",
+            { anchor: "read-only" },
+            " dulu, baru eksekusi dengan pagar jelas.",
+          ],
+          en: [
+            "Audit ",
+            { anchor: "read-only" },
+            " first, then execute inside clear bounds.",
+          ],
+        },
+        description: {
+          id: [
+            "Saat coding atau mengelola server dengan ",
+            { anchor: "AI agent" },
+            ", aku kunci batas file/SOP lewat ",
+            { anchor: "AGENTS.md" },
+            " dan verifikasi manual supaya kode tetap bisa dipahami dan dirawat.",
+          ],
+          en: [
+            "When coding or running ops with ",
+            { anchor: "AI agents" },
+            ", I lock module boundaries and SOPs via ",
+            { anchor: "AGENTS.md" },
+            " and verify changes myself so everything stays maintainable.",
+          ],
+        },
+        leftCard: {
+          badge: {
+            id: "AGENTS.md · muara-v2",
+            en: "AGENTS.md · muara-v2",
+          },
+          title: {
+            id: "Batas modul di-enforce CI",
+            en: "CI-enforced module boundaries",
+          },
+          code: {
+            id: `# Level-0 Protocol (RFC 2119)\n- MUST stay read-only when auditing\n- MUST NOT cross module boundaries\n- Checked by verify-worker-boundaries.mjs`,
+            en: `# Level-0 Protocol (RFC 2119)\n- MUST stay read-only when auditing\n- MUST NOT cross module boundaries\n- Checked by verify-worker-boundaries.mjs`,
+          },
+          note: {
+            id: "Mencegah perubahan melebar ke modul yang tidak diminta.",
+            en: "Stops stray edits from leaking across unrelated modules.",
+          },
+        },
+        rightCard: {
+          badge: {
+            id: "SKILL.md · thinkbox-deploy",
+            en: "SKILL.md · thinkbox-deploy",
+          },
+          title: {
+            id: "SOP deploy server konsisten",
+            en: "Repeatable server deploy SOP",
+          },
+          code: {
+            id: `1. Attach stack to media-network\n2. Register Uptime Kuma HTTP check\n3. Reload reverse proxy & verify logs\n4. Zero LAN secrets in git`,
+            en: `1. Attach stack to media-network\n2. Register Uptime Kuma HTTP check\n3. Reload reverse proxy & verify logs\n4. Zero LAN secrets in git`,
+          },
+          note: {
+            id: "Standar server tetap terjaga tanpa perlu mengulang instruksi dari nol.",
+            en: "Keeps server conventions consistent without repeating setup rules.",
+          },
+        },
+      },
+      {
+        id: "when-not-to-use-ai",
+        label: {
+          id: "Kapan Tidak Pakai AI",
+          en: "When NOT to Use AI",
+        },
+        headline: {
+          id: [
+            "Tahu kapan sengaja ",
+            { anchor: "tanpa LLM" },
+            " lebih menang.",
+          ],
+          en: [
+            "Knowing when going ",
+            { anchor: "zero-LLM" },
+            " is the smarter call.",
+          ],
+        },
+        description: {
+          id: [
+            "Kalau input bisa distandarkan dan angka tidak boleh meleset, script deterministik selalu lebih cepat, stabil, dan nol biaya token.",
+          ],
+          en: [
+            "When input can be standardized and numbers cannot drift, deterministic code is faster, calmer, and costs zero tokens.",
+          ],
+        },
+        leftCard: {
+          badge: {
+            id: "Pakai AI (Tepat Guna)",
+            en: "Use AI (Right Fit)",
+          },
+          title: {
+            id: "Visual, dokumen tak terstruktur, riset",
+            en: "Visuals, messy docs, research",
+          },
+          code: {
+            id: `• 154+ foto ruang katalog Al Hijaz Carpet\n• Rekap foto nota & surat jalan buram\n• Bedah trade-off arsitektur & debugging`,
+            en: `• 154+ Al Hijaz Carpet room catalog visuals\n• Reading messy receipt & delivery-note scans\n• Architecture trade-offs & debugging`,
+          },
+          note: {
+            id: "Menghemat jam kerja besar dengan review manusia sebelum hasil tayang.",
+            en: "Saves real hours while keeping human approval before anything ships.",
+          },
+        },
+        rightCard: {
+          badge: {
+            id: "Tanpa AI (Sengaja)",
+            en: "No AI (Deliberate)",
+          },
+          title: {
+            id: "Stok percetakan via GoWA",
+            en: "Print-shop stock via GoWA",
+          },
+          code: {
+            id: `Input WA: "PAKAI KERTAS-A 5"\nParser: Regex + DB transaction\nToken cost: 0 | Halusinasi: 0%\nAlert: Otomatis WA saat stok menipis`,
+            en: `WA Input: "USE PAPER-A 5"\nParser: Regex + DB transaction\nToken cost: 0 | Hallucination: 0%\nAlert: Instant WA on low stock`,
+          },
+          note: {
+            id: "Untuk operasional harian, kepastian 100% jauh lebih penting daripada chatbot pintar.",
+            en: "For daily shop-floor ops, 100% predictability beats a chatty bot.",
+          },
+        },
+      },
+    ],
+    reflectionLabel: {
+      id: "Prinsip Sederhana",
+      en: "Simple Principle",
+    },
+    reflection: {
+      id: [
+        "Teknologi paling bagus bukan yang terdengar paling canggih, tapi yang paling masuk akal secara biaya, gampang dirawat, dan beneran kepakai oleh orang di lapangan.",
+      ],
+      en: [
+        "The best technology is rarely the flashiest—it is the one that fits the budget, stays easy to maintain, and actually gets used by people on the ground.",
+      ],
     },
   },
   ecosystem: {
     eyebrow: {
-      id: "Ecosystem & Contact",
-      en: "Ecosystem & Contact",
+      id: "Elsewhere & Contact",
+      en: "Elsewhere & Contact",
     },
     title: {
-      id: "Terhubung Tanpa Berisik",
+      id: "Terhubung & Eksplor Lebih Jauh",
       en: "Elsewhere & Contact",
     },
     agency: {
@@ -788,14 +750,14 @@ export const SITE_COPY: SiteCopy = {
       },
       body: {
         id: [
-          "Layanan otomasi operasional & ",
-          { anchor: "AI workflow" },
-          " untuk bisnis di Surabaya, Sidoarjo, dan Gresik.",
+          "Layanan otomasi bisnis B2B—seperti katalog produk (Al Hijaz Carpet), rekap nota otomatis, dan alur ",
+          { anchor: "n8n" },
+          " untuk perusahaan di Surabaya & sekitarnya.",
         ],
         en: [
-          "Operational automation and practical ",
-          { anchor: "AI workflow" },
-          " services for businesses across Surabaya, Sidoarjo, and Gresik.",
+          "B2B operational automation—product catalog pipelines (Al Hijaz Carpet), receipt recap, and ",
+          { anchor: "n8n" },
+          " workflows based in Surabaya.",
         ],
       },
       cta: {
@@ -810,18 +772,18 @@ export const SITE_COPY: SiteCopy = {
       },
       body: {
         id: [
-          "Catatan jujur soal ",
+          "Catatan troubleshooting jujur soal ",
           { anchor: "WSL" },
           ", ",
           { anchor: "Docker" },
-          " homelab, optimasi jaringan rumah, dan kerja bareng AI.",
+          " homelab, optimasi jaringan, dan cara kerja bareng AI.",
         ],
         en: [
           "Honest troubleshooting notes on ",
           { anchor: "WSL" },
           ", ",
           { anchor: "Docker" },
-          " homelabbing, home networking, and working with AI.",
+          " homelabbing, networking, and working with AI.",
         ],
       },
       cta: {
@@ -836,13 +798,17 @@ export const SITE_COPY: SiteCopy = {
       },
       body: {
         id: [
-          "Diskusi soal sistem, otomasi, atau kolaborasi? Kirim email langsung atau cek kode publik di ",
-          { anchor: "GitHub" },
+          "Terbuka untuk diskusi posisi IT, web, maupun proyek otomasi. Hubungi lewat email, ",
+          { anchor: "LinkedIn" },
+          ", atau cek tautan lengkap di ",
+          { anchor: "links.nadir.my.id" },
           ".",
         ],
         en: [
-          "Want to talk systems, automation, or collaboration? Drop an email or browse public code on ",
-          { anchor: "GitHub" },
+          "Available to discuss IT, web, or automation roles and projects. Reach out via email, ",
+          { anchor: "LinkedIn" },
+          ", or see all links at ",
+          { anchor: "links.nadir.my.id" },
           ".",
         ],
       },
@@ -868,30 +834,8 @@ export const SITE_COPY: SiteCopy = {
       },
     },
     footerNote: {
-      id: "Dibangun tenang dengan Next.js, @base-ui/react, motion & Antigravity — nol biaya API di v1.",
-      en: "Calmly built with Next.js, @base-ui/react, motion & Antigravity — zero API cost in v1.",
-    },
-    contextNote: {
-      label: {
-        id: "ZERO-BACKEND v1",
-        en: "ZERO-BACKEND v1",
-      },
-      body: {
-        id: [
-          "Semua data kontak dipusatkan di ",
-          { anchor: "src/lib/site-config.ts" },
-          " biar gampang diganti ke alamat domain ",
-          { anchor: "nadir.my.id" },
-          " nanti. Tanpa nomor telepon publik dan tanpa live LLM backend di v1.",
-        ],
-        en: [
-          "All contact info lives in ",
-          { anchor: "src/lib/site-config.ts" },
-          " for a clean swap to a custom ",
-          { anchor: "nadir.my.id" },
-          " inbox later. No public phone number and no live LLM backend in v1.",
-        ],
-      },
+      id: "Surabaya, Indonesia · IT Systems, Web & Automation.",
+      en: "Surabaya, Indonesia · IT Systems, Web & Automation.",
     },
   },
 };
