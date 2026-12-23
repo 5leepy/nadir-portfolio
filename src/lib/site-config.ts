@@ -5,6 +5,8 @@ export const SITE_CONFIG = {
   githubUrl: "https://github.com/5leepy",
   agencyName: "Nahdi Tech",
   agencyUrl: "https://tech.nadir.my.id",
+  linksUrl: "https://links.nadir.my.id",
+  linkedinUrl: "https://www.linkedin.com/in/nadirnahdi",
   logbookName: "5leepy.github.io",
   logbookUrl: "https://5leepy.github.io",
   email: "nadir.mnahdi@gmail.com",

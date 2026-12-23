@@ -33,6 +33,10 @@ export interface CaseStudy {
   constraints: readonly LocalizedRichText[];
   workflow: readonly LocalizedRichText[];
   outcome: LocalizedRichText;
+  humanVsAi: {
+    human: LocalizedText;
+    ai: LocalizedText;
+  };
   contextNote: {
     label: LocalizedText;
     body: LocalizedRichText;
@@ -40,6 +44,18 @@ export interface CaseStudy {
   diagramKey: CaseStudySlug;
   liveUrl?: string;
   repoUrl?: string;
+}
+
+export interface TrajectoryStep {
+  period: string;
+  role: LocalizedText;
+  org: string;
+  aiTakeaway: LocalizedText;
+}
+
+export interface CertificationItem {
+  name: string;
+  issuer: string;
 }
 
 export interface AiTabItem {
@@ -65,6 +81,14 @@ export interface SiteCopy {
   nav: {
     contextMode: LocalizedText;
     contextModeShort: LocalizedText;
+    contextModeHint: LocalizedText;
+    railSections: readonly {
+      id: "who-am-i" | "ai-craft" | "work" | "ecosystem";
+      num: string;
+      label: LocalizedText;
+    }[];
+    linksHub: LocalizedText;
+    linkedin: LocalizedText;
     paletteHint: LocalizedText;
     paletteTitle: LocalizedText;
     palettePlaceholder: LocalizedText;
@@ -85,6 +109,7 @@ export interface SiteCopy {
     secondaryLinks: {
       agency: LocalizedText;
       logbook: LocalizedText;
+      linksHub: LocalizedText;
     };
     contextHint: LocalizedRichText;
     portraitCaption: LocalizedText;
@@ -103,6 +128,13 @@ export interface SiteCopy {
       title: LocalizedText;
       body: LocalizedRichText;
     }[];
+    trajectoryLabel: LocalizedText;
+    trajectoryAiLabel: LocalizedText;
+    trajectory: readonly TrajectoryStep[];
+    certificationsLabel: LocalizedText;
+    certifications: readonly CertificationItem[];
+    aiEyebrow: LocalizedText;
+    aiTitle: LocalizedText;
     aiTabsLabel: LocalizedText;
     aiTabs: readonly AiTabItem[];
     reflectionLabel: LocalizedText;
@@ -116,6 +148,8 @@ export interface SiteCopy {
     eyebrow: LocalizedText;
     title: LocalizedText;
     intro: LocalizedRichText;
+    humanLabel: LocalizedText;
+    aiRoleLabel: LocalizedText;
     openCaseStudy: LocalizedText;
     moreExperimentsLabel: LocalizedText;
     moreExperimentsLinks: readonly {
@@ -129,6 +163,7 @@ export interface SiteCopy {
       constraints: LocalizedText;
       workflow: LocalizedText;
       outcome: LocalizedText;
+      humanVsAi: LocalizedText;
       liveLink: LocalizedText;
       repoLink: LocalizedText;
       close: LocalizedText;
@@ -157,6 +192,8 @@ export interface SiteCopy {
       copyButton: LocalizedText;
       copiedToast: LocalizedText;
       githubCta: LocalizedText;
+      linkedinCta: LocalizedText;
+      linksHubCta: LocalizedText;
     };
     footerNote: LocalizedText;
     contextNote: {

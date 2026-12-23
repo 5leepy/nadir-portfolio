@@ -150,6 +150,16 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
         ".",
       ],
     },
+    humanVsAi: {
+      human: {
+        id: "Memilih ThinkPad bekas (16 GB) dibanding cloud mahal, menetapkan aturan role Admin/Member, serta mengaudit disk & keamanan lokal.",
+        en: "Chose a recycled 16 GB ThinkPad over recurring cloud costs, defined Admin/Member bot rules, and audited disk/security limits.",
+      },
+      ai: {
+        id: "Merapikan runbook, menyusun custom skill thinkbox-deploy, dan membantu debugging Docker/Caddy/n8n lintas sesi.",
+        en: "Structured runbooks, authored the thinkbox-deploy skill, and assisted Docker/Caddy/n8n troubleshooting across sessions.",
+      },
+    },
     contextNote: {
       label: {
         id: "THINKBOX GUARDRAIL",
@@ -278,6 +288,16 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
         "Made queue visibility and call-outs faster and clearer without forcing drivers to learn complex new software.",
       ],
     },
+    humanVsAi: {
+      human: {
+        id: "Memetakan friksi nyata antrean SPKLU & kerja satu tangan operator, lalu memilih pola QR lokal tahan sinyal lemah.",
+        en: "Mapped real EV station bottlenecks and one-handed operator habits, choosing low-signal-safe QR state handoff.",
+      },
+      ai: {
+        id: "Mempercepat implementasi PWA mobile-first, kompresi state lz-string, dan tata letak tombol kontras tinggi.",
+        en: "Accelerated mobile-first PWA scaffolding, lz-string state compression, and high-contrast control layout.",
+      },
+    },
     contextNote: {
       label: {
         id: "ARCHITECTURE NOTE",
@@ -391,6 +411,16 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       en: [
         "Used live by the Surabaya padel community—turning chaotic chat tallies into a responsive courtside scoreboard.",
       ],
+    },
+    humanVsAi: {
+      human: {
+        id: "Menemukan pola pasangan yang stuck dari sesi main asli, menetapkan batas 2 match beruntun, dan menguji kenyamanan di pinggir lapangan.",
+        en: "Spotted real pairing lockups from live games, set the 2-game cap, and validated usability courtside.",
+      },
+      ai: {
+        id: "Membantu merumuskan & mensimulasikan logika rotasi 4-tier, PIN sesi, serta transisi scoreboard.",
+        en: "Helped formulate and simulate the 4-tier rotation logic, session PIN locks, and scoreboard motion.",
+      },
     },
     contextNote: {
       label: {
@@ -529,6 +559,16 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
         "-built code maintainable.",
       ],
     },
+    humanVsAi: {
+      human: {
+        id: "Menangkap bug UX nyata (tombol salin ikut ter-export ke PNG invoice) dan mengunci kontrak arsitektur lintas modul.",
+        en: "Caught real UX flaws (copy button leaking into exported invoice PNGs) and set cross-module boundaries.",
+      },
+      ai: {
+        id: "Menulis skema Drizzle/Neon, fitur offline-first, dan CI verifier sesuai aturan AGENTS.md RFC 2119.",
+        en: "Implemented Drizzle/Neon schemas, offline-first flows, and CI verifiers under RFC 2119 AGENTS.md rules.",
+      },
+    },
     contextNote: {
       label: {
         id: "AI GOVERNANCE",
@@ -653,6 +693,16 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
         "Leanest possible shop-floor fit: zero token bills, instant responses, and zero retraining beyond the chat app staff already use.",
       ],
     },
+    humanVsAi: {
+      human: {
+        id: "Sengaja menolak pakai LLM demi akurasi stok 100% dan nol biaya token bulanan bagi pemilik percetakan.",
+        en: "Deliberately rejected LLMs for 100% stock accuracy and zero monthly token spend for the print shop.",
+      },
+      ai: {
+        id: "Membantu scaffold parser webhook GoWA, skema transaksi, dashboard read-only, dan alert otomatis.",
+        en: "Scaffolded the GoWA webhook parser, transaction schema, read-only dashboard, and automated alerts.",
+      },
+    },
     contextNote: {
       label: {
         id: "WHY NO AI HERE",
@@ -772,6 +822,16 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       en: [
         "Home throughput jumped from ~125 to 205 Mbps without bridge mode, the car unit runs cleaner, and key lessons live in the public logbook.",
       ],
+    },
+    humanVsAi: {
+      human: {
+        id: "Menyambungkan perangkat langsung ke jaringan, menetapkan syarat aman keluarga (Shopee tidak boleh error), dan menyiapkan rollback.",
+        en: "Hooked up hardware directly, enforced household safety rules (apps stay unbroken), and kept rollback scripts ready.",
+      },
+      ai: {
+        id: "Partner diagnosa Double NAT/DNS, membantu merapikan script kontrol Android T3, dan menyusun runbook jaringan.",
+        en: "Partnered on Double NAT/DNS diagnostics, Android T3 control scripts, and clean network runbooks.",
+      },
     },
     contextNote: {
       label: {

@@ -28,19 +28,35 @@ describe("Content guardrails (privacy, domain, anti-slop)", () => {
     expect(lowerPayload).not.toContain("nahdi.tech");
     expect(lowerPayload).not.toContain("wa.me");
     expect(lowerPayload).not.toContain("indah grafika");
+    expect(lowerPayload).not.toContain("0821");
+    expect(lowerPayload).not.toContain("62821");
+    expect(lowerPayload).not.toContain("trowani");
+    expect(lowerPayload).not.toContain("krembangan");
+    expect(lowerPayload).not.toContain("filmmaker");
   });
 
-  it("provides exactly 6 curated case studies with both ID and EN copy and valid lookup", () => {
+  it("provides exactly 6 curated case studies with both ID and EN copy, humanVsAi, and valid lookup", () => {
     expect(CASE_STUDIES).toHaveLength(6);
     for (const item of CASE_STUDIES) {
       expect(item.title.id.length).toBeGreaterThan(3);
       expect(item.title.en.length).toBeGreaterThan(3);
       expect(item.problem.id.length).toBeGreaterThan(0);
       expect(item.problem.en.length).toBeGreaterThan(0);
+      expect(item.humanVsAi.human.id.length).toBeGreaterThan(5);
+      expect(item.humanVsAi.ai.en.length).toBeGreaterThan(5);
       expect(getCaseStudyBySlug(item.slug)?.slug).toBe(item.slug);
     }
     expect(getCaseStudyBySlug("nonexistent")).toBeUndefined();
     expect(getCaseStudyBySlug(null)).toBeUndefined();
+  });
+
+  it("includes LinkedIn trajectory milestones and certifications without CV fluff", () => {
+    expect(SITE_COPY.whoAmI.trajectory).toHaveLength(5);
+    expect(SITE_COPY.whoAmI.certifications.length).toBeGreaterThanOrEqual(4);
+    for (const step of SITE_COPY.whoAmI.trajectory) {
+      expect(step.aiTakeaway.id.length).toBeGreaterThan(5);
+      expect(step.aiTakeaway.en.length).toBeGreaterThan(5);
+    }
   });
 
   it("includes technical anchors in bilingual rich segments", () => {

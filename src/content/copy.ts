@@ -7,8 +7,26 @@ export const SITE_COPY: SiteCopy = {
       en: "Context Mode",
     },
     contextModeShort: {
-      id: "Context",
-      en: "Context",
+      id: "X-Ray",
+      en: "X-Ray",
+    },
+    contextModeHint: {
+      id: "Buka catatan Human vs AI & jalur belajar",
+      en: "Reveal Human vs AI & trajectory notes",
+    },
+    railSections: [
+      { id: "who-am-i", num: "01", label: { id: "Who Am I", en: "Who Am I" } },
+      { id: "ai-craft", num: "02", label: { id: "How I Use AI", en: "How I Use AI" } },
+      { id: "work", num: "03", label: { id: "Systems", en: "Systems" } },
+      { id: "ecosystem", num: "04", label: { id: "Elsewhere", en: "Elsewhere" } },
+    ],
+    linksHub: {
+      id: "links.nadir.my.id",
+      en: "links.nadir.my.id",
+    },
+    linkedin: {
+      id: "LinkedIn",
+      en: "LinkedIn",
     },
     paletteHint: {
       id: "Buka command palette",
@@ -65,15 +83,13 @@ export const SITE_COPY: SiteCopy = {
         "Membangun sistem yang beneran kepakai—dari friksi lapangan, ",
         { anchor: "homelab" },
         " 24/7, sampai ",
-        { anchor: "AI workflow" },
-        ".",
+        { anchor: "AI workflow." },
       ],
       en: [
         "Building systems that actually get used—from field friction and a 24/7 ",
         { anchor: "homelab" },
         " to pragmatic ",
-        { anchor: "AI workflows" },
-        ".",
+        { anchor: "AI workflows." },
       ],
     },
     subcopy: {
@@ -109,6 +125,10 @@ export const SITE_COPY: SiteCopy = {
         id: "5leepy.github.io",
         en: "5leepy.github.io",
       },
+      linksHub: {
+        id: "links.nadir.my.id",
+        en: "links.nadir.my.id",
+      },
     },
     contextHint: {
       id: [
@@ -116,14 +136,14 @@ export const SITE_COPY: SiteCopy = {
         { anchor: "C" },
         " atau nyalakan ",
         { anchor: "Context Mode" },
-        " untuk lihat catatan arsitektur di balik halaman ini.",
+        " untuk buka X-Ray pembagian kerja Human vs AI.",
       ],
       en: [
         "Press ",
         { anchor: "C" },
         " or flip ",
         { anchor: "Context Mode" },
-        " to reveal the architecture notes behind this page.",
+        " to open the Human vs AI X-Ray layer.",
       ],
     },
     portraitCaption: {
@@ -136,39 +156,31 @@ export const SITE_COPY: SiteCopy = {
     },
     contextNote: {
       label: {
-        id: "POSITIONING & SEO",
-        en: "POSITIONING & SEO",
+        id: "HOW THIS SITE IS BUILT",
+        en: "HOW THIS SITE IS BUILT",
       },
       body: {
         id: [
-          "Ada filmmaker terkenal asal Inggris yang juga bernama Nadir Nahdi. Hero, metadata ",
-          { anchor: "hreflang" },
-          " (",
-          { anchor: "/" },
-          " & ",
-          { anchor: "/en" },
-          "), dan schema ",
-          { anchor: "Person" },
-          " langsung mengunci identitas ini: Surabaya, ",
-          { anchor: "tech.nadir.my.id" },
-          ", dan ",
-          { anchor: "@5leepy" },
-          ".",
+          "Dibangun bareng ",
+          { anchor: "Antigravity" },
+          " sebagai halaman statis ",
+          { anchor: "zero-backend" },
+          " (Next.js SSG + ",
+          { anchor: "@base-ui/react" },
+          " + ",
+          { anchor: "motion" },
+          "). Ada test guardrail otomatis buat blokir bahasa klise, IP internal, dan nomor pribadi sebelum build lewat.",
         ],
         en: [
-          "A well-known British filmmaker shares the name Nadir Nahdi. The hero, ",
-          { anchor: "hreflang" },
-          " routes (",
-          { anchor: "/" },
-          " & ",
-          { anchor: "/en" },
-          "), and ",
-          { anchor: "Person" },
-          " JSON-LD anchor this site immediately to Surabaya, ",
-          { anchor: "tech.nadir.my.id" },
-          ", and ",
-          { anchor: "@5leepy" },
-          ".",
+          "Built with ",
+          { anchor: "Antigravity" },
+          " as a ",
+          { anchor: "zero-backend" },
+          " static site (Next.js SSG + ",
+          { anchor: "@base-ui/react" },
+          " + ",
+          { anchor: "motion" },
+          "). Automated guardrail tests block cliché copy, internal IPs, and private phone numbers on every build.",
         ],
       },
     },
@@ -272,6 +284,106 @@ export const SITE_COPY: SiteCopy = {
         },
       },
     ],
+    trajectoryLabel: {
+      id: "Jalur Lintas-Bidang",
+      en: "The Unconventional Path",
+    },
+    trajectoryAiLabel: {
+      id: "Bekal di AI Workflow",
+      en: "AI Workflow Edge",
+    },
+    trajectory: [
+      {
+        period: "2022–Now",
+        role: {
+          id: "Technical Project Lead & AI Builder",
+          en: "Technical Project Lead & AI Builder",
+        },
+        org: "Nahdi Technology Solutions",
+        aiTakeaway: {
+          id: "Menggabungkan konsultasi klien, arsitektur sistem, dan eksekusi bareng AI agent—mulai dari audit read-only sampai deploy terukur.",
+          en: "Combines client discovery, system architecture, and AI-agent execution—from read-only audits to disciplined shipping.",
+        },
+      },
+      {
+        period: "2021–2025",
+        role: {
+          id: "Field Technician (Ubiquiti, CCTV & WiFi)",
+          en: "Field Technician (Ubiquiti, CCTV & WiFi)",
+        },
+        org: "PT Saudara Utama Solusindo",
+        aiTakeaway: {
+          id: "Refleks selalu cek constraint fisik, jaringan, dan kondisi lapangan dulu sebelum percaya asumsi manis dari AI.",
+          en: "Trained the reflex to inspect physical, network, and site constraints before trusting clean AI assumptions.",
+        },
+      },
+      {
+        period: "2018–2019",
+        role: {
+          id: "Certified Drone Operator",
+          en: "Certified Drone Operator",
+        },
+        org: "PT Brantas Abipraya (Persero)",
+        aiTakeaway: {
+          id: "Disiplin checklist dan rollback: sama seperti terbang, jangan langsung lepas landas eksekusi AI sebelum batas aman terkunci.",
+          en: "Pre-flight discipline and rollback mindset—never let an AI agent run mutations without clear safety bounds.",
+        },
+      },
+      {
+        period: "2014–2015",
+        role: {
+          id: "Sales Executive",
+          en: "Sales Executive",
+        },
+        org: "PT Liek Motor Toyota",
+        aiTakeaway: {
+          id: "Terbiasa dengerin masalah nyata orang non-teknis—bantu nerjemahin keluhan harian jadi konteks yang tajam buat AI.",
+          en: "Habit of listening to non-technical people—turning messy complaints into sharp real-world context for AI.",
+        },
+      },
+      {
+        period: "2011–2014",
+        role: {
+          id: "Wedding Photographer",
+          en: "Wedding Photographer",
+        },
+        org: "Happy Wedding Service",
+        aiTakeaway: {
+          id: "Melatih mata visual dan kepekaan UX: gampang mengenali hasil yang kaku atau terasa 'AI slop' dan langsung memangkasnya.",
+          en: "Built an eye for framing and restraint—fast to spot stiff layouts or 'AI slop' and cut them early.",
+        },
+      },
+    ],
+    certificationsLabel: {
+      id: "Sertifikasi Terpilih",
+      en: "Selected Certifications",
+    },
+    certifications: [
+      {
+        name: "Prompt Design in Vertex AI",
+        issuer: "Google Cloud",
+      },
+      {
+        name: "Build a Smart Cloud App with Vibe Coding & MCP",
+        issuer: "Google Cloud",
+      },
+      {
+        name: "Google Cloud Compute Skill Badge",
+        issuer: "Google Cloud",
+      },
+      {
+        name: "Geolocation Drone Aerial Video (Litchi)",
+        issuer: "Field Aerial Ops",
+      },
+    ],
+    aiEyebrow: {
+      id: "How I Use AI",
+      en: "How I Use AI",
+    },
+    aiTitle: {
+      id: "Bukan Mantra Prompt. Cara Kerja.",
+      en: "Not Prompt Tricks. Actual Workflow.",
+    },
     aiTabsLabel: {
       id: "Cara Nyata Menggunakan AI",
       en: "How I Actually Use AI",
@@ -559,6 +671,14 @@ export const SITE_COPY: SiteCopy = {
       id: "Buka studi kasus",
       en: "Read case study",
     },
+    humanLabel: {
+      id: "Human Decision",
+      en: "Human Decision",
+    },
+    aiRoleLabel: {
+      id: "AI / Agent Role",
+      en: "AI / Agent Role",
+    },
     moreExperimentsLabel: {
       id: "Eksperimen lain di GitHub:",
       en: "More experiments on GitHub:",
@@ -611,6 +731,10 @@ export const SITE_COPY: SiteCopy = {
       workflow: {
         id: "Alur Sistem & AI",
         en: "System & AI Workflow",
+      },
+      humanVsAi: {
+        id: "Pembagian Kerja: Human vs AI",
+        en: "Division of Work: Human vs AI",
       },
       outcome: {
         id: "Hasil",
@@ -733,6 +857,14 @@ export const SITE_COPY: SiteCopy = {
       githubCta: {
         id: "github.com/5leepy",
         en: "github.com/5leepy",
+      },
+      linkedinCta: {
+        id: "linkedin.com/in/nadirnahdi",
+        en: "linkedin.com/in/nadirnahdi",
+      },
+      linksHubCta: {
+        id: "links.nadir.my.id",
+        en: "links.nadir.my.id",
       },
     },
     footerNote: {
