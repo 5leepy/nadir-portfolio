@@ -1,0 +1,15 @@
+export const SITE_CONFIG = {
+  siteUrl: "https://nadir.my.id",
+  authorName: "Nadir Nahdi",
+  githubHandle: "5leepy",
+  githubUrl: "https://github.com/5leepy",
+  agencyName: "Nahdi Tech",
+  agencyUrl: "https://tech.nadir.my.id",
+  logbookName: "5leepy.github.io",
+  logbookUrl: "https://5leepy.github.io",
+  email: "nadir.mnahdi@gmail.com",
+  location: "Surabaya, Indonesia",
+  locationShort: "Surabaya, ID",
+  portraitPath: "/images/nadir-portrait.jpg",
+  avatarPath: "/images/nadir-avatar.jpg",
+} as const;

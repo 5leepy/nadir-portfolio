@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #faf9f6;
+  --color-paper-elevated: #f4f2ec;
+  --color-ink: #161614;
+  --color-ink-muted: #57564f;
+  --color-hairline: #e6e3dc;
+  --color-terracotta: #c2592b;
+  --color-terracotta-soft: #f6ebe5;
+  --color-blueprint: #2f5d8a;
+  --color-blueprint-surface: #f2f6fa;
+  --color-blueprint-border: #c9d8e8;
+
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-plus-jakarta-sans), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+:root {
+  --bg-paper: #faf9f6;
+  --ink-primary: #161614;
+  --ink-muted: #57564f;
+  --border-hairline: #e6e3dc;
+  --accent-terracotta: #c2592b;
+  --bg-blueprint: #f2f6fa;
+  --accent-blueprint: #2f5d8a;
+}
+
+html {
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  transition: background-color 280ms ease;
+}
+
+/* Architect / Context Mode subtle drafting grid */
+html[data-context-mode="on"] body {
+  background-color: #f6f8fb;
+  background-image: radial-gradient(
+    rgba(47, 93, 138, 0.14) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+
+html[data-context-mode="on"] {
+  --border-hairline: #d4dfeb;
+}
+
+/* Selection styling */
+::selection {
+  background-color: rgba(194, 89, 43, 0.16);
+  color: var(--ink-primary);
+}
+
+html[data-context-mode="on"] ::selection {
+  background-color: rgba(47, 93, 138, 0.18);
+  color: var(--ink-primary);
+}
+
+/* Progressive View Transitions for ID <-> EN Anchored Context Shift */
+@keyframes locale-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes locale-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: 180ms ease-out both locale-fade-out;
+  }
+  ::view-transition-new(root) {
+    animation: 220ms ease-out both locale-fade-in;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Subtle tech anchor pulse class when language shifts */
+[data-tech-anchor="true"] {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  letter-spacing: -0.015em;
+  padding: 0.05em 0.3em;
+  border-radius: 4px;
+  background-color: rgba(194, 89, 43, 0.07);
+  border-bottom: 1.5px solid rgba(194, 89, 43, 0.32);
+  color: #161614;
+  white-space: nowrap;
+  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
+}
+
+html[data-context-mode="on"] [data-tech-anchor="true"] {
+  background-color: rgba(47, 93, 138, 0.09);
+  border-bottom-color: rgba(47, 93, 138, 0.45);
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent-terracotta);
+  outline-offset: 2px;
+}
+
+html[data-context-mode="on"] :focus-visible {
+  outline-color: var(--accent-blueprint);
+}
+
+/* Base UI Dialog / Drawer backdrop & popup transitions */
+@media (prefers-reduced-motion: no-preference) {
+  .drawer-backdrop {
+    transition: opacity 200ms ease-out;
+  }
+  .drawer-backdrop[data-starting-style],
+  .drawer-backdrop[data-ending-style] {
+    opacity: 0;
+  }
+
+  .drawer-panel {
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease-out;
+  }
+  .drawer-panel[data-starting-style],
+  .drawer-panel[data-ending-style] {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+
+  @media (max-width: 767px) {
+    .drawer-panel[data-starting-style],
+    .drawer-panel[data-ending-style] {
+      transform: translateY(32px);
+      opacity: 0;
+    }
+  }
+
+  .palette-panel {
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease-out;
+  }
+  .palette-panel[data-starting-style],
+  .palette-panel[data-ending-style] {
+    transform: translateY(-8px) scale(0.98);
+    opacity: 0;
+  }
+}
