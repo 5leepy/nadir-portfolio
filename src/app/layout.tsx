@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 import {
-  Instrument_Serif,
+  Bricolage_Grotesque,
   JetBrains_Mono,
   Plus_Jakarta_Sans,
 } from "next/font/google";
 import { Toaster } from "sonner";
 import { ContextModeProvider } from "@/components/providers/context-mode-provider";
+import { BlueprintScanLine } from "@/components/blueprint-scan-line";
 import { SITE_CONFIG } from "@/lib/site-config";
 import "./globals.css";
 
-const instrumentSerif = Instrument_Serif({
+const bricolageGrotesque = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-bricolage",
   display: "swap",
 });
 
@@ -52,10 +52,13 @@ export default function RootLayout({
     <html
       lang="id"
       data-context-mode="off"
-      className={`${instrumentSerif.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      className={`${bricolageGrotesque.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen antialiased selection:bg-terracotta/15">
-        <ContextModeProvider>{children}</ContextModeProvider>
+        <ContextModeProvider>
+          <BlueprintScanLine />
+          {children}
+        </ContextModeProvider>
         <Toaster
           position="bottom-right"
           toastOptions={{

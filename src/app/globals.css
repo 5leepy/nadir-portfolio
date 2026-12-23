@@ -12,7 +12,8 @@
   --color-blueprint-surface: #f2f6fa;
   --color-blueprint-border: #c9d8e8;
 
-  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-display: var(--font-bricolage), var(--font-plus-jakarta-sans), system-ui, sans-serif;
+  --font-serif: var(--font-bricolage), var(--font-plus-jakarta-sans), system-ui, sans-serif;
   --font-sans: var(--font-plus-jakarta-sans), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
@@ -120,11 +121,11 @@ html[data-context-mode="on"] ::selection {
 }
 
 h1 [data-tech-anchor="true"] {
-  font-size: 0.6em;
-  line-height: 1.1;
-  vertical-align: 0.12em;
-  padding: 0.12em 0.36em;
-  margin-inline: 0.04em;
+  font-size: 0.68em;
+  line-height: 1.08;
+  vertical-align: 0.08em;
+  padding: 0.1em 0.34em;
+  margin-inline: 0.03em;
   border-radius: 6px;
 }
 
