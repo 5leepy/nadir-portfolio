@@ -63,6 +63,33 @@ export function CaseStudyDiagram({ diagramKey }: CaseStudyDiagramProps) {
           </>
         )}
 
+        {diagramKey === "alhijaz" && (
+          <>
+            <rect x="14" y="42" width="106" height="62" rx="6" className={BOX} strokeWidth="1" />
+            <text x="67" y="68" textAnchor="middle" className={TEXT}>1 Tile Swatch</text>
+            <text x="67" y="84" textAnchor="middle" className={TEXT_MUTED}>50×50 cm raw</text>
+
+            <line x1="120" y1="73" x2="146" y2="73" className={LINE} strokeWidth="1" markerEnd={`url(#arrow-${diagramKey})`} />
+
+            <rect x="150" y="34" width="128" height="78" rx="6" className={BOX_ACCENT} strokeWidth="1" />
+            <text x="214" y="61" textAnchor="middle" className={TEXT}>n8n + Gemini</text>
+            <text x="214" y="77" textAnchor="middle" className={TEXT_ACCENT}>4 room presets</text>
+            <text x="214" y="93" textAnchor="middle" className={TEXT_MUTED}>44 series batch</text>
+
+            <line x1="278" y1="73" x2="304" y2="73" className={LINE} strokeWidth="1" markerEnd={`url(#arrow-${diagramKey})`} />
+
+            <rect x="308" y="42" width="98" height="62" rx="6" className={BOX_BLUEPRINT} strokeWidth="1" />
+            <text x="357" y="68" textAnchor="middle" className={TEXT}>Drive Review</text>
+            <text x="357" y="84" textAnchor="middle" className={TEXT_MUTED}>team sign-off</text>
+
+            <line x1="406" y1="73" x2="428" y2="73" className={LINE} strokeWidth="1" markerEnd={`url(#arrow-${diagramKey})`} />
+
+            <rect x="432" y="42" width="76" height="62" rx="6" className={BOX} strokeWidth="1" />
+            <text x="470" y="68" textAnchor="middle" className={TEXT}>154+</text>
+            <text x="470" y="84" textAnchor="middle" className={TEXT_MUTED}>Live Catalog</text>
+          </>
+        )}
+
         {diagramKey === "antricas" && (
           <>
             <rect x="16" y="44" width="108" height="58" rx="6" className={BOX} strokeWidth="1" />

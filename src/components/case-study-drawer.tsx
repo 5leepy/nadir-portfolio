@@ -6,7 +6,6 @@ import { ArrowUpRight, X } from "lucide-react";
 import type { CaseStudy, Locale } from "@/content/types";
 import { SITE_COPY } from "@/content/copy";
 import { AnchoredText } from "@/components/anchored-text";
-import { ContextNote } from "@/components/context-note";
 import { CaseStudyDiagram } from "@/components/diagrams/case-study-diagram";
 
 interface CaseStudyDrawerProps {
@@ -58,7 +57,7 @@ export function CaseStudyDrawer({
                   {study.metrics.map((metric) => (
                     <div
                       key={metric.label.en}
-                      className="rounded-lg border border-hairline bg-white/75 px-3.5 py-3"
+                      className="rounded-lg border border-hairline bg-white/85 px-3.5 py-3"
                     >
                       <div className="font-mono text-[1.2rem] font-medium tracking-tight text-ink">
                         {metric.prefix}
@@ -90,8 +89,8 @@ export function CaseStudyDrawer({
                   ))}
                 </div>
 
-                {/* 4 Structured Sections */}
-                <div className="mt-8 space-y-6">
+                {/* Structured Sections */}
+                <div className="mt-7 space-y-6">
                   <section>
                     <h3 className="font-mono text-[10.5px] tracking-[0.14em] text-terracotta uppercase">
                       {SITE_COPY.work.drawer.problem[locale]}
@@ -146,23 +145,23 @@ export function CaseStudyDrawer({
 
                   <section className="border-t border-hairline pt-5">
                     <h3 className="font-mono text-[10.5px] tracking-[0.14em] text-blueprint uppercase">
-                      {SITE_COPY.work.drawer.humanVsAi[locale]}
+                      {SITE_COPY.work.drawer.behindTheWork[locale]}
                     </h3>
-                    <div className="mt-2.5 grid gap-3 rounded-xl border border-blueprint-border bg-blueprint-surface/80 p-4 sm:grid-cols-2">
+                    <div className="mt-2.5 grid gap-3 rounded-xl border border-blueprint-border bg-blueprint-surface/85 p-4 sm:grid-cols-2">
                       <div>
                         <p className="font-mono text-[10px] font-medium tracking-[0.12em] text-terracotta uppercase">
-                          {SITE_COPY.work.humanLabel[locale]}
+                          {SITE_COPY.work.myRoleLabel[locale]}
                         </p>
                         <p className="mt-1 text-[13px] leading-relaxed text-[#223B55]">
-                          {study.humanVsAi.human[locale]}
+                          {study.behindTheWork.myRole[locale]}
                         </p>
                       </div>
                       <div className="border-t border-blueprint-border/80 pt-3 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-3.5">
                         <p className="font-mono text-[10px] font-medium tracking-[0.12em] text-blueprint uppercase">
-                          {SITE_COPY.work.aiRoleLabel[locale]}
+                          {SITE_COPY.work.tradeOffLabel[locale]}
                         </p>
                         <p className="mt-1 text-[13px] leading-relaxed text-[#223B55]">
-                          {study.humanVsAi.ai[locale]}
+                          {study.behindTheWork.tradeOff[locale]}
                         </p>
                       </div>
                     </div>
@@ -181,16 +180,6 @@ export function CaseStudyDrawer({
                   </section>
                 </div>
 
-                <ContextNote
-                  label={study.contextNote.label[locale]}
-                  className="mt-6"
-                >
-                  <AnchoredText
-                    locale={locale}
-                    segments={study.contextNote.body[locale]}
-                  />
-                </ContextNote>
-
                 {(study.liveUrl || study.repoUrl) && (
                   <div className="mt-8 flex flex-wrap gap-3 border-t border-hairline pt-6">
                     {study.liveUrl && (
@@ -200,7 +189,11 @@ export function CaseStudyDrawer({
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[13px] font-medium text-paper transition-colors hover:bg-terracotta"
                       >
-                        <span>{SITE_COPY.work.drawer.liveLink[locale]}</span>
+                        <span>
+                          {study.liveLinkKind === "case-study"
+                            ? SITE_COPY.work.drawer.caseStudyLink[locale]
+                            : SITE_COPY.work.drawer.liveLink[locale]}
+                        </span>
                         <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} />
                       </a>
                     )}

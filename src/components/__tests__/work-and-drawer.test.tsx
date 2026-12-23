@@ -7,7 +7,7 @@ import { CaseStudyDrawer } from "@/components/case-study-drawer";
 import { getCaseStudyBySlug } from "@/content/case-studies";
 
 describe("WorkSection & CaseStudyDrawer", () => {
-  it("lists all 6 curated systems, reveals inline Human vs AI notes in Context Mode, and selects a project on click", async () => {
+  it("filters 7 projects by domain, reveals concise Peranku/Keputusan Kunci in Context Mode, and selects a project", async () => {
     const user = userEvent.setup();
     const onSelect = vi.fn();
     render(
@@ -16,16 +16,23 @@ describe("WorkSection & CaseStudyDrawer", () => {
       </ContextModeProvider>
     );
 
-    expect(screen.queryByText(/Human Decision/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Peranku/i)).not.toBeInTheDocument();
     await user.click(document.body);
     await user.keyboard("c");
-    expect(screen.getAllByText(/Human Decision/i)).toHaveLength(6);
+    expect(screen.getAllByText(/Peranku/i)).toHaveLength(7);
 
-    await user.click(screen.getByRole("button", { name: /Thinkbox/i }));
-    expect(onSelect).toHaveBeenCalledWith("thinkbox");
+    // Filter to IT & Infra -> 2 projects (Thinkbox + Field & Network Infrastructure)
+    await user.click(screen.getByRole("button", { name: /IT & Infra/i }));
+    expect(screen.getAllByText(/Peranku/i)).toHaveLength(2);
+    expect(screen.queryByText(/Al Hijaz Carpet/i)).not.toBeInTheDocument();
+
+    // Switch back to All and click Al Hijaz Carpet
+    await user.click(screen.getByRole("button", { name: /Semua/i }));
+    await user.click(screen.getByRole("button", { name: /Al Hijaz Carpet/i }));
+    expect(onSelect).toHaveBeenCalledWith("alhijaz");
   });
 
-  it("renders nothing when study is undefined (invalid ?project slug) and renders structured sections when valid", () => {
+  it("handles invalid ?project, renders Al Hijaz case study link, and omits dead AntriCas demo link", () => {
     const { rerender } = render(
       <ContextModeProvider>
         <CaseStudyDrawer locale="id" study={undefined} onClose={vi.fn()} />
@@ -37,12 +44,33 @@ describe("WorkSection & CaseStudyDrawer", () => {
       <ContextModeProvider>
         <CaseStudyDrawer
           locale="id"
-          study={getCaseStudyBySlug("thinkbox")}
+          study={getCaseStudyBySlug("alhijaz")}
           onClose={vi.fn()}
         />
       </ContextModeProvider>
     );
     expect(screen.getByRole("dialog")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /Thinkbox/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /Baca Studi Kasus Lengkap/i })
+    ).toHaveAttribute(
+      "href",
+      "https://tech.nadir.my.id/studi-kasus/alhijaz-carpet"
+    );
+
+    rerender(
+      <ContextModeProvider>
+        <CaseStudyDrawer
+          locale="id"
+          study={getCaseStudyBySlug("antricas")}
+          onClose={vi.fn()}
+        />
+      </ContextModeProvider>
+    );
+    expect(
+      screen.queryByRole("link", { name: /Buka Live Demo/i })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /Lihat Repo GitHub/i })
+    ).toHaveAttribute("href", "https://github.com/5leepy/antrian-hp");
   });
 });
