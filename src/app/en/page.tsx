@@ -3,10 +3,9 @@ import { PortfolioPage } from "@/components/portfolio-page";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title:
-    "Nadir Nahdi — IT Systems, Automation & AI-Native Builder | Surabaya (EN)",
+  title: "Nadir Nahdi — IT Systems, Web & Automation Builder | Surabaya (EN)",
   description:
-    "Personal portfolio of Nadir Nahdi (5leepy) in Surabaya, Indonesia — IT systems, 24/7 Docker homelab, operational software, and pragmatic AI workflows.",
+    "Personal portfolio of Nadir Nahdi (5leepy) in Surabaya, Indonesia — IT infrastructure, Ubiquiti/CCTV, web apps, and practical operational automation.",
   alternates: {
     canonical: `${SITE_CONFIG.siteUrl}/en`,
     languages: {
@@ -21,9 +20,9 @@ export const metadata: Metadata = {
     alternateLocale: ["id_ID"],
     url: `${SITE_CONFIG.siteUrl}/en`,
     siteName: SITE_CONFIG.authorName,
-    title: "Nadir Nahdi — IT Systems, Automation & AI-Native Builder (Surabaya)",
+    title: "Nadir Nahdi — IT Systems, Web & Automation Builder (Surabaya)",
     description:
-      "Building systems that actually get used—from field friction and a 24/7 homelab to pragmatic AI workflows.",
+      "Solving real operational problems—across IT infra, web apps, and practical automation.",
     images: [
       {
         url: SITE_CONFIG.portraitPath,
@@ -40,7 +39,7 @@ const personJsonLd = {
   "@type": "Person",
   name: SITE_CONFIG.authorName,
   alternateName: SITE_CONFIG.githubHandle,
-  jobTitle: "IT Systems, Automation & AI-Native Builder",
+  jobTitle: "IT Systems, Web & Automation Builder",
   url: `${SITE_CONFIG.siteUrl}/en`,
   image: `${SITE_CONFIG.siteUrl}${SITE_CONFIG.avatarPath}`,
   address: {

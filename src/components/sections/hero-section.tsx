@@ -6,7 +6,6 @@ import type { Locale } from "@/content/types";
 import { SITE_COPY } from "@/content/copy";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { AnchoredText } from "@/components/anchored-text";
-import { ContextNote } from "@/components/context-note";
 
 interface HeroSectionProps {
   locale: Locale;
@@ -14,17 +13,17 @@ interface HeroSectionProps {
 
 export function HeroSection({ locale }: HeroSectionProps) {
   return (
-    <section className="px-4 pt-12 pb-16 sm:px-8 sm:pt-16 sm:pb-20 lg:px-12 lg:pt-20 lg:pb-20">
+    <section className="px-4 pt-12 pb-14 sm:px-8 sm:pt-16 sm:pb-18 lg:px-12 lg:pt-18 lg:pb-16">
       <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_240px] lg:block">
         <div className="min-w-0 max-w-2xl">
-          <p className="mb-5 font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
+          <p className="mb-4 font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
             {SITE_COPY.hero.eyebrow[locale]}
           </p>
 
           <h1
             id="hero-heading"
             tabIndex={-1}
-            className="font-display text-[clamp(2.25rem,4.6vw,3.5rem)] leading-[1.07] font-semibold tracking-[-0.03em] text-ink outline-none"
+            className="font-display text-[clamp(2.2rem,4.5vw,3.4rem)] leading-[1.07] font-semibold tracking-[-0.03em] text-ink outline-none"
           >
             <AnchoredText
               locale={locale}
@@ -32,14 +31,14 @@ export function HeroSection({ locale }: HeroSectionProps) {
             />
           </h1>
 
-          <p className="mt-6 max-w-xl text-[15.5px] leading-[1.72] text-ink-muted sm:text-[16.5px]">
+          <p className="mt-5 max-w-xl text-[15.5px] leading-[1.72] text-ink-muted sm:text-[16px]">
             <AnchoredText
               locale={locale}
               segments={SITE_COPY.hero.subcopy[locale]}
             />
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-2.5">
+          <div className="mt-7 flex flex-wrap items-center gap-2.5">
             <a
               href="#work"
               className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[13.5px] font-medium text-paper transition-colors hover:bg-terracotta"
@@ -79,7 +78,7 @@ export function HeroSection({ locale }: HeroSectionProps) {
             </a>
           </div>
 
-          <p className="mt-6 text-[12.5px] leading-relaxed text-ink-muted">
+          <p className="mt-5 text-[12.5px] leading-relaxed text-ink-muted">
             <AnchoredText
               locale={locale}
               segments={SITE_COPY.hero.contextHint[locale]}
@@ -96,7 +95,7 @@ export function HeroSection({ locale }: HeroSectionProps) {
                 alt={SITE_COPY.hero.portraitAlt[locale]}
                 fill
                 priority
-                sizes="(max-width: 767px) 240px, 240px"
+                sizes="240px"
                 className="object-cover object-top"
               />
             </div>
@@ -106,16 +105,6 @@ export function HeroSection({ locale }: HeroSectionProps) {
           </figcaption>
         </figure>
       </div>
-
-      <ContextNote
-        label={SITE_COPY.hero.contextNote.label[locale]}
-        className="mt-5 max-w-2xl"
-      >
-        <AnchoredText
-          locale={locale}
-          segments={SITE_COPY.hero.contextNote.body[locale]}
-        />
-      </ContextNote>
     </section>
   );
 }

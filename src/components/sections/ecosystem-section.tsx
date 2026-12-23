@@ -8,7 +8,6 @@ import type { Locale } from "@/content/types";
 import { SITE_COPY } from "@/content/copy";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { AnchoredText } from "@/components/anchored-text";
-import { ContextNote } from "@/components/context-note";
 import { EditorialReveal } from "@/components/editorial-reveal";
 
 interface EcosystemSectionProps {
@@ -32,19 +31,19 @@ export function EcosystemSection({ locale }: EcosystemSectionProps) {
   return (
     <footer
       id="ecosystem"
-      className="scroll-mt-16 border-t border-hairline px-4 pt-16 pb-14 sm:px-8 sm:pt-20 sm:pb-16 lg:scroll-mt-6 lg:px-12"
+      className="scroll-mt-16 border-t border-hairline px-4 pt-14 pb-14 sm:px-8 sm:pt-18 sm:pb-16 lg:scroll-mt-6 lg:px-12"
     >
       <EditorialReveal>
         <div className="max-w-xl">
           <p className="mb-3 font-mono text-[11px] tracking-[0.14em] text-ink-muted uppercase">
             04 · {SITE_COPY.ecosystem.eyebrow[locale]}
           </p>
-          <h2 className="font-display text-[clamp(1.85rem,3vw,2.35rem)] leading-[1.1] font-semibold tracking-[-0.025em] text-ink">
+          <h2 className="font-display text-[clamp(1.8rem,3vw,2.3rem)] leading-[1.1] font-semibold tracking-[-0.025em] text-ink">
             {SITE_COPY.ecosystem.title[locale]}
           </h2>
         </div>
 
-        <div className="mt-10 grid gap-px overflow-hidden rounded-xl border border-hairline bg-hairline md:grid-cols-3">
+        <div className="mt-9 grid gap-px overflow-hidden rounded-xl border border-hairline bg-hairline md:grid-cols-3">
           {/* Nahdi Tech */}
           <div className="flex flex-col justify-between bg-paper p-5 sm:p-6">
             <div>
@@ -93,7 +92,7 @@ export function EcosystemSection({ locale }: EcosystemSectionProps) {
             </a>
           </div>
 
-          {/* Direct Contact (Email + GitHub + LinkedIn + Links Hub — no WhatsApp) */}
+          {/* Direct Contact */}
           <div className="flex flex-col justify-between bg-paper p-5 sm:p-6">
             <div>
               <h3 className="font-sans text-[15px] font-semibold text-ink">
@@ -151,14 +150,7 @@ export function EcosystemSection({ locale }: EcosystemSectionProps) {
           </div>
         </div>
 
-        <ContextNote label={SITE_COPY.ecosystem.contextNote.label[locale]}>
-          <AnchoredText
-            locale={locale}
-            segments={SITE_COPY.ecosystem.contextNote.body[locale]}
-          />
-        </ContextNote>
-
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-hairline pt-6 sm:flex-row sm:items-center">
+        <div className="mt-11 flex flex-col items-start justify-between gap-4 border-t border-hairline pt-6 sm:flex-row sm:items-center">
           <div className="flex items-center gap-2.5">
             <span className="relative h-6 w-6 overflow-hidden rounded-full border border-hairline">
               <Image

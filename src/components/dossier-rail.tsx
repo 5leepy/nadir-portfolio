@@ -24,7 +24,7 @@ export function DossierRail({ locale, onOpenPalette }: DossierRailProps) {
   const { enabled: contextEnabled, setEnabled: setContextEnabled } =
     useContextMode();
   const prefersReducedMotion = useReducedMotion();
-  const [activeSection, setActiveSection] = useState<string>("who-am-i");
+  const [activeSection, setActiveSection] = useState<string>("capabilities");
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -118,6 +118,13 @@ export function DossierRail({ locale, onOpenPalette }: DossierRailProps) {
             </h2>
             <p className="mt-0.5 font-mono text-[11px] tracking-[0.06em] text-ink-muted">
               {SITE_CONFIG.locationShort} · @{SITE_CONFIG.githubHandle}
+            </p>
+            <p className="mt-2 flex items-center gap-1.5 text-[11.5px] leading-snug text-ink-muted">
+              <span
+                aria-hidden="true"
+                className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#4A7C59]"
+              />
+              <span>{SITE_COPY.nav.availability[locale]}</span>
             </p>
           </div>
         </div>

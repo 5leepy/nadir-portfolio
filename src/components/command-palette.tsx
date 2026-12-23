@@ -70,25 +70,14 @@ export function CommandPalette({
 
     return [
       {
-        id: "sec-who",
+        id: "sec-capabilities",
         group: "sections",
-        label: SITE_COPY.whoAmI.title[locale],
-        meta: "#who-am-i",
+        label: SITE_COPY.capabilities.title[locale],
+        meta: "#capabilities",
         icon: "jump",
         onSelect: () => {
           onOpenChange(false);
-          document.getElementById("who-am-i")?.scrollIntoView({ behavior: "smooth" });
-        },
-      },
-      {
-        id: "sec-ai",
-        group: "sections",
-        label: SITE_COPY.whoAmI.aiTitle[locale],
-        meta: "#ai-craft",
-        icon: "jump",
-        onSelect: () => {
-          onOpenChange(false);
-          document.getElementById("ai-craft")?.scrollIntoView({ behavior: "smooth" });
+          document.getElementById("capabilities")?.scrollIntoView({ behavior: "smooth" });
         },
       },
       {
@@ -100,6 +89,17 @@ export function CommandPalette({
         onSelect: () => {
           onOpenChange(false);
           document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
+        },
+      },
+      {
+        id: "sec-experience",
+        group: "sections",
+        label: SITE_COPY.whoAmI.title[locale],
+        meta: "#experience",
+        icon: "jump",
+        onSelect: () => {
+          onOpenChange(false);
+          document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" });
         },
       },
       {

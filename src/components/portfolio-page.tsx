@@ -9,8 +9,9 @@ import { DossierRail } from "@/components/dossier-rail";
 import { CommandPalette } from "@/components/command-palette";
 import { CaseStudyDrawer } from "@/components/case-study-drawer";
 import { HeroSection } from "@/components/sections/hero-section";
-import { WhoAmISection } from "@/components/sections/who-am-i-section";
+import { CapabilitiesSection } from "@/components/sections/capabilities-section";
 import { WorkSection } from "@/components/sections/work-section";
+import { WhoAmISection } from "@/components/sections/who-am-i-section";
 import { EcosystemSection } from "@/components/sections/ecosystem-section";
 
 interface PortfolioPageProps {
@@ -62,11 +63,12 @@ function PortfolioShell({ locale }: PortfolioPageProps) {
         <div className="min-w-0">
           <main>
             <HeroSection locale={locale} />
-            <WhoAmISection locale={locale} />
+            <CapabilitiesSection locale={locale} />
             <WorkSection
               locale={locale}
               onSelectProject={handleSelectProject}
             />
+            <WhoAmISection locale={locale} />
           </main>
           <EcosystemSection locale={locale} />
         </div>
@@ -95,7 +97,7 @@ export function PortfolioPage({ locale }: PortfolioPageProps) {
         <div className="min-h-screen bg-paper">
           <main className="mx-auto max-w-4xl">
             <HeroSection locale={locale} />
-            <WhoAmISection locale={locale} />
+            <CapabilitiesSection locale={locale} />
           </main>
         </div>
       }

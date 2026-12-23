@@ -1,14 +1,17 @@
 import "@testing-library/jest-dom/vitest";
 
-if (typeof window !== "undefined" && !("IntersectionObserver" in window)) {
-  class MockIntersectionObserver {
-    observe() {}
-    unobserve() {}
-    disconnect() {}
+if (typeof window !== "undefined") {
+  if (!("IntersectionObserver" in window)) {
+    class MockIntersectionObserver {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    }
+    Object.defineProperty(window, "IntersectionObserver", {
+      writable: true,
+      configurable: true,
+      value: MockIntersectionObserver,
+    });
   }
-  Object.defineProperty(window, "IntersectionObserver", {
-    writable: true,
-    configurable: true,
-    value: MockIntersectionObserver,
-  });
+  window.scrollTo = () => {};
 }
