@@ -29,7 +29,7 @@ export function CaseStudyDrawer({
     >
       <Dialog.Portal>
         <Dialog.Backdrop className="drawer-backdrop fixed inset-0 z-50 bg-ink/30 backdrop-blur-[2px]" />
-        <Dialog.Popup className="drawer-panel fixed right-0 bottom-0 z-50 flex h-[92vh] w-full flex-col border-t border-hairline bg-paper shadow-[-20px_0_60px_rgba(22,22,20,0.14)] outline-none md:top-0 md:h-full md:max-w-[580px] md:border-t-0 md:border-l">
+        <Dialog.Popup className="drawer-panel fixed right-0 bottom-0 z-50 flex h-[92vh] w-full flex-col border-t border-hairline bg-[#faf9f6] shadow-[-20px_0_60px_rgba(22,22,20,0.16)] outline-none md:top-0 md:h-full md:max-w-[580px] md:border-t-0 md:border-l">
           {study && (
             <>
               <div className="flex shrink-0 items-start justify-between gap-4 border-b border-hairline px-5 py-4 sm:px-7 sm:py-5">

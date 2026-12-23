@@ -262,7 +262,7 @@ export function CommandPalette({
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Backdrop className="drawer-backdrop fixed inset-0 z-50 bg-ink/30 backdrop-blur-[2px]" />
-        <Dialog.Popup className="palette-panel fixed top-[14vh] left-1/2 z-50 w-[min(92vw,34rem)] -translate-x-1/2 overflow-hidden rounded-xl border border-hairline bg-paper shadow-[0_24px_60px_rgba(22,22,20,0.16)] outline-none">
+        <Dialog.Popup className="palette-panel fixed top-[14vh] left-1/2 z-50 w-[min(92vw,34rem)] -translate-x-1/2 overflow-hidden rounded-xl border border-hairline bg-[#faf9f6] shadow-[0_24px_60px_rgba(22,22,20,0.18)] outline-none">
           <Dialog.Title className="sr-only">
             {SITE_COPY.nav.paletteTitle[locale]}
           </Dialog.Title>
