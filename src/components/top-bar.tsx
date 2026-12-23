@@ -45,7 +45,7 @@ export function TopBar({ locale, onOpenPalette }: TopBarProps) {
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b border-hairline backdrop-blur-md transition-colors duration-200 ${
+      className={`sticky top-0 z-40 border-b border-hairline backdrop-blur-md transition-colors duration-200 lg:hidden ${
         contextEnabled ? "bg-[#f6f8fb]/90" : "bg-paper/88"
       }`}
     >

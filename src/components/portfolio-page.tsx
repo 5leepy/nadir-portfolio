@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import type { CaseStudySlug, Locale } from "@/content/types";
 import { getCaseStudyBySlug } from "@/content/case-studies";
 import { TopBar } from "@/components/top-bar";
+import { DossierRail } from "@/components/dossier-rail";
 import { CommandPalette } from "@/components/command-palette";
 import { CaseStudyDrawer } from "@/components/case-study-drawer";
 import { HeroSection } from "@/components/sections/hero-section";
@@ -48,15 +49,28 @@ function PortfolioShell({ locale }: PortfolioPageProps) {
 
   return (
     <div className="min-h-screen">
+      {/* Mobile / Tablet compact header */}
       <TopBar locale={locale} onOpenPalette={() => setPaletteOpen(true)} />
 
-      <main>
-        <HeroSection locale={locale} />
-        <WhoAmISection locale={locale} />
-        <WorkSection locale={locale} onSelectProject={handleSelectProject} />
-      </main>
+      {/* Asymmetric Sticky Dossier (Desktop lg+: 30% Sticky Rail / 70% Flowing Content) */}
+      <div className="mx-auto max-w-[1220px] lg:grid lg:grid-cols-[296px_minmax(0,1fr)] xl:grid-cols-[316px_minmax(0,1fr)]">
+        <DossierRail
+          locale={locale}
+          onOpenPalette={() => setPaletteOpen(true)}
+        />
 
-      <EcosystemSection locale={locale} />
+        <div className="min-w-0">
+          <main>
+            <HeroSection locale={locale} />
+            <WhoAmISection locale={locale} />
+            <WorkSection
+              locale={locale}
+              onSelectProject={handleSelectProject}
+            />
+          </main>
+          <EcosystemSection locale={locale} />
+        </div>
+      </div>
 
       <CaseStudyDrawer
         locale={locale}
@@ -79,7 +93,7 @@ export function PortfolioPage({ locale }: PortfolioPageProps) {
     <Suspense
       fallback={
         <div className="min-h-screen bg-paper">
-          <main>
+          <main className="mx-auto max-w-4xl">
             <HeroSection locale={locale} />
             <WhoAmISection locale={locale} />
           </main>

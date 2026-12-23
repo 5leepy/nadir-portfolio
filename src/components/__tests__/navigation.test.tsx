@@ -26,7 +26,7 @@ describe("TopBar & CommandPalette", () => {
     expect(pushMock).toHaveBeenCalledWith("/en?project=thinkbox");
   });
 
-  it("filters case studies in CommandPalette and invokes onSelectProject", async () => {
+  it("filters case studies and includes links.nadir.my.id in CommandPalette", async () => {
     const user = userEvent.setup();
     const onSelect = vi.fn();
     render(
@@ -40,6 +40,7 @@ describe("TopBar & CommandPalette", () => {
       </ContextModeProvider>
     );
 
+    expect(screen.getByText(/links\.nadir\.my\.id/i)).toBeInTheDocument();
     const search = screen.getByRole("textbox");
     await user.type(search, "padel");
     await user.click(screen.getByText(/PAPAFADHEL/i));

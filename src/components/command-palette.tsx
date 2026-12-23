@@ -81,6 +81,17 @@ export function CommandPalette({
         },
       },
       {
+        id: "sec-ai",
+        group: "sections",
+        label: SITE_COPY.whoAmI.aiTitle[locale],
+        meta: "#ai-craft",
+        icon: "jump",
+        onSelect: () => {
+          onOpenChange(false);
+          document.getElementById("ai-craft")?.scrollIntoView({ behavior: "smooth" });
+        },
+      },
+      {
         id: "sec-work",
         group: "sections",
         label: SITE_COPY.work.title[locale],
@@ -168,6 +179,28 @@ export function CommandPalette({
         icon: "external",
         onSelect: () => {
           window.open(SITE_CONFIG.logbookUrl, "_blank", "noopener,noreferrer");
+          onOpenChange(false);
+        },
+      },
+      {
+        id: "lnk-links",
+        group: "links",
+        label: "Links Hub",
+        meta: "links.nadir.my.id",
+        icon: "external",
+        onSelect: () => {
+          window.open(SITE_CONFIG.linksUrl, "_blank", "noopener,noreferrer");
+          onOpenChange(false);
+        },
+      },
+      {
+        id: "lnk-linkedin",
+        group: "links",
+        label: "LinkedIn",
+        meta: "in/nadirnahdi",
+        icon: "external",
+        onSelect: () => {
+          window.open(SITE_CONFIG.linkedinUrl, "_blank", "noopener,noreferrer");
           onOpenChange(false);
         },
       },
