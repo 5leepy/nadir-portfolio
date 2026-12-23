@@ -1,44 +1,21 @@
 import type { Metadata } from "next";
-import {
-  Bricolage_Grotesque,
-  JetBrains_Mono,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/jetbrains-mono";
 import { Toaster } from "sonner";
 import { ContextModeProvider } from "@/components/providers/context-mode-provider";
 import { BlueprintScanLine } from "@/components/blueprint-scan-line";
 import { SITE_CONFIG } from "@/lib/site-config";
 import "./globals.css";
 
-const bricolageGrotesque = Bricolage_Grotesque({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-bricolage",
-  display: "swap",
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-plus-jakarta-sans",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.siteUrl),
   title: {
-    default: "Nadir Nahdi — IT Systems, Automation & AI-Native Builder",
+    default: "Nadir Nahdi — IT Systems, Web & Automation Builder",
     template: "%s | Nadir Nahdi",
   },
   description:
-    "Nadir Nahdi (5leepy) — IT Systems, Automation & AI-Native Builder based in Surabaya, Indonesia. Practical workflows, self-hosted homelab, and real-world software.",
+    "Nadir Nahdi (5leepy) — IT Systems, Web & Automation Builder based in Surabaya, Indonesia. IT infrastructure, web apps, and practical workflows.",
   authors: [{ name: SITE_CONFIG.authorName, url: SITE_CONFIG.siteUrl }],
   creator: SITE_CONFIG.authorName,
 };
@@ -49,11 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="id"
-      data-context-mode="off"
-      className={`${bricolageGrotesque.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
-    >
+    <html lang="id" data-context-mode="off">
       <body className="min-h-screen antialiased selection:bg-terracotta/15">
         <ContextModeProvider>
           <BlueprintScanLine />

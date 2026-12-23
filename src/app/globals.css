@@ -12,10 +12,10 @@
   --color-blueprint-surface: #f2f6fa;
   --color-blueprint-border: #c9d8e8;
 
-  --font-display: var(--font-bricolage), var(--font-plus-jakarta-sans), system-ui, sans-serif;
-  --font-serif: var(--font-bricolage), var(--font-plus-jakarta-sans), system-ui, sans-serif;
-  --font-sans: var(--font-plus-jakarta-sans), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-display: "Bricolage Grotesque Variable", "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --font-serif: "Bricolage Grotesque Variable", "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 }
 
 :root {
