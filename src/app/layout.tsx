@@ -5,6 +5,7 @@ import {
   Plus_Jakarta_Sans,
 } from "next/font/google";
 import { Toaster } from "sonner";
+import { ContextModeProvider } from "@/components/providers/context-mode-provider";
 import { SITE_CONFIG } from "@/lib/site-config";
 import "./globals.css";
 
@@ -54,7 +55,7 @@ export default function RootLayout({
       className={`${instrumentSerif.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen antialiased selection:bg-terracotta/15">
-        {children}
+        <ContextModeProvider>{children}</ContextModeProvider>
         <Toaster
           position="bottom-right"
           toastOptions={{
